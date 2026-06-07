@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Center • Segregative</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    :root { font-family: 'Inter', system_ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+  <div class="tail-container max-w-screen-2xl mx-auto px-6 pt-8 pb-16">
+    <div class="max-w-3xl space-y-2">
+      <h1 id="legal-headline" class="text-4xl font-semibold tracking-tight">Legal Center</h1>
+      <p class="text-zinc-400">All our policies in one place. Last updated: April 2026.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mt-8 flex gap-2 border-b border-zinc-800 overflow-x-auto pb-1">
+      <button data-tab="privacy" class="legal-tab active px-5 text-sm font-medium whitespace-nowrap">Privacy Policy</button>
+      <button data-tab="terms" class="legal-tab px-5 text-sm font-medium whitespace-nowrap">Terms of Service</button>
+      <button data-tab="refund" class="legal-tab px-5 text-sm font-medium whitespace-nowrap">Refund &amp; Data Usage</button>
+    </div>
+
+    <!-- Tab Content -->
+    <div id="tab-privacy" class="legal-content mt-7 prose prose-invert max-w-none text-sm leading-relaxed text-zinc-300">
+      <h2 class="text-white text-xl font-semibold legal-section-head">Privacy Policy</h2>
+      <p>Segregative (“we”, “us”) is committed to protecting your privacy. This policy explains how we collect, use, and safeguard information when you visit segregative.com or purchase lead lists from us.</p>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">Information We Collect</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Account &amp; payment information (name, email, billing address) when you purchase.</li>
+        <li>Usage data (pages viewed, lists purchased) to improve our catalog and prevent abuse.</li>
+        <li>Technical data (IP, browser) for security and fraud prevention.</li>
+      </ul>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">How We Use Your Information</h3>
+      <p>We use your information solely to deliver purchased lists, provide customer support, send transactional emails, and improve our service. We never sell your personal data.</p>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">Data Retention</h3>
+      <p>Purchase records are retained for 3 years for accounting and legal compliance. Lead list data itself is not linked to individual buyers beyond the transaction.</p>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">Your Rights</h3>
+      <p>You may request access, correction, or deletion of your personal data by emailing hello@segregative.com. We respond within 30 days.</p>
+    </div>
+
+    <div id="tab-terms" class="legal-content mt-7 prose prose-invert max-w-none text-sm leading-relaxed text-zinc-300 hidden">
+      <h2 class="text-white text-xl font-semibold legal-section-head">Terms of Service</h2>
+      <p>By accessing or purchasing from Segregative, you agree to these terms.</p>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">License</h3>
+      <p>Upon successful payment you receive a non-exclusive, non-transferable, one-time license to use the purchased lead list for your internal business purposes only. Reselling, redistributing, or publicly publishing the data is strictly prohibited.</p>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">Prohibited Uses</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Using the data for spam or unsolicited bulk messaging in violation of applicable laws (CAN-SPAM, GDPR, etc.).</li>
+        <li>Sharing login credentials or files with third parties.</li>
+        <li>Reverse engineering or scraping our website.</li>
+      </ul>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">Intellectual Property</h3>
+      <p>All lists, curation logic, and website content remain the property of Segregative or its licensors.</p>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">Limitation of Liability</h3>
+      <p>We are not liable for any indirect, incidental, or consequential damages arising from use of the data. Our total liability shall not exceed the amount you paid for the specific list in question.</p>
+    </div>
+
+    <div id="tab-refund" class="legal-content mt-7 prose prose-invert max-w-none text-sm leading-relaxed text-zinc-300 hidden">
+      <h2 class="text-white text-xl font-semibold legal-section-head">Refund &amp; Data Usage Policy</h2>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">Refund Policy</h3>
+      <p>Because these are digital products delivered instantly, all sales are generally final. However, we offer a full refund if:</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>You receive a file with fewer than 70% of the advertised leads (verified within 7 days of purchase).</li>
+        <li>The data contains a high volume of clearly invalid contacts (e.g., bounced emails &gt; 25% on first use).</li>
+      </ul>
+      <p class="mt-2">To request a refund, email hello@segregative.com with your order ID and evidence within 7 days of purchase. Approved refunds are processed within 5–7 business days.</p>
+
+      <h3 class="font-semibold mt-6 mb-1 text-white">Data Usage Guidelines</h3>
+      <p>Our lists are intended for legitimate B2B outreach, sales, and marketing by the purchasing organization only. You must comply with all applicable data protection laws (GDPR, DPDP, CCPA, etc.) when using the data.</p>
+
+      <p class="mt-3 text-xs text-zinc-400">We reserve the right to refuse future sales to any customer found violating these terms or using the data for illegal purposes.</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/futuristic.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      window.Segregative.initCommonUI('legal');
+
+      // Text animation on heading
+      const legalH = document.getElementById('legal-headline');
+      if (legalH && window.SegFuturistic) {
+        window.SegFuturistic.animateTextReveal(legalH, { type: 'word', delay: 50, glow: true });
+      }
+
+      // Animate policy section headings
+      function animateLegalSections() {
+        document.querySelectorAll('.legal-section-head').forEach((h, i) => {
+          if (window.SegFuturistic) {
+            setTimeout(() => {
+              window.SegFuturistic.animateTextReveal(h, { type: 'word', delay: 40, glow: true });
+            }, i * 180);
+          }
+        });
+      }
+
+      animateLegalSections();
+
+      // Tab switching + re-animate content
+      const tabs = document.querySelectorAll('[data-tab]');
+      const contents = document.querySelectorAll('.legal-content');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          contents.forEach(c => c.classList.add('hidden'));
+          const activeContent = document.getElementById('tab-' + target);
+          if (activeContent) {
+            activeContent.classList.remove('hidden');
+            // Re-animate headings in the newly visible tab
+            setTimeout(() => {
+              const heads = activeContent.querySelectorAll('.legal-section-head');
+              heads.forEach((h, idx) => {
+                if (window.SegFuturistic) {
+                  h.style.opacity = '0.3';
+                  setTimeout(() => {
+                    h.style.transition = 'opacity 200ms';
+                    h.style.opacity = '1';
+                    window.SegFuturistic.animateTextReveal(h, { type: 'word', delay: 35, glow: true });
+                  }, 80 + idx * 80);
+                }
+              });
+            }, 60);
+          }
+        });
+      });
+
+      // Light futuristic treatment
+      if (window.SegFuturistic) {
+        document.querySelectorAll('.prose').forEach(el => {
+          window.SegFuturistic.addShimmer(el);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

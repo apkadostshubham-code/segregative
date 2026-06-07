@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace • Segregative</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    :root { font-family: 'Inter', system_ui, sans-serif; }
+    .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+  <!-- Navbar injected via JS -->
+
+  <div class="tail-container max-w-screen-2xl mx-auto px-6 pt-8 pb-4">
+    <div class="flex items-center justify-between">
+      <div class="space-y-1">
+        <div class="uppercase tracking-[1.5px] text-xs text-emerald-400 font-medium">DISCOVER</div>
+        <h1 id="marketplace-heading" class="text-4xl font-semibold tracking-tight">Marketplace</h1>
+      </div>
+      <div class="text-sm text-zinc-400 hidden md:block">
+        <span id="results-count" class="font-medium text-emerald-400">—</span> lists available
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-screen-2xl mx-auto px-6 pb-16">
+    <div class="flex flex-col lg:flex-row gap-8">
+      
+      <!-- Filters Sidebar -->
+      <div class="lg:w-72 shrink-0">
+        <div class="sticky top-20 bg-zinc-900 border border-zinc-800 rounded-2xl p-5 rich-glow holo-border">
+          <div class="flex items-center justify-between mb-4">
+            <div class="font-semibold">Filters</div>
+            <button id="clear-filters" class="text-xs text-emerald-400 hover:underline">Clear all</button>
+          </div>
+
+          <!-- Search -->
+          <div class="mb-5">
+            <div class="text-xs text-zinc-400 mb-1.5">Search</div>
+            <input id="search-input" type="text" placeholder="Search lists..." 
+                   class="input w-full px-4 py-2 rounded-xl text-sm placeholder:text-zinc-500">
+          </div>
+
+          <!-- Industry -->
+          <div class="mb-5">
+            <div class="text-xs text-zinc-400 mb-2">Industry</div>
+            <div id="industry-filters" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Location -->
+          <div class="mb-5">
+            <div class="text-xs text-zinc-400 mb-2">Location</div>
+            <div id="location-filters" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Price Range -->
+          <div class="mb-2">
+            <div class="text-xs text-zinc-400 mb-2">Price Range</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <input id="price-min" type="number" placeholder="Min ₹" class="input w-full px-3 py-2 text-sm rounded-xl">
+              </div>
+              <div>
+                <input id="price-max" type="number" placeholder="Max ₹" class="input w-full px-3 py-2 text-sm rounded-xl">
+              </div>
+            </div>
+          </div>
+
+          <!-- Sort -->
+          <div class="mt-5">
+            <div class="text-xs text-zinc-400 mb-1.5">Sort by</div>
+            <select id="sort-select" class="input w-full px-3 py-2 text-sm rounded-xl">
+              <option value="featured">Featured first</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="leads-high">Most Leads</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="flex-1 min-w-0">
+        <div id="market-grid" class="market-grid">
+          <!-- Cards populated by JS -->
+        </div>
+
+        <div id="no-results" class="hidden mt-10 text-center py-12 border border-zinc-800 rounded-2xl">
+          <div class="text-lg text-zinc-400">No lists match your filters.</div>
+          <button id="reset-filters-btn" class="mt-3 text-sm text-emerald-400 hover:underline">Reset filters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/futuristic.js"></script>
+  <script>
+    let allProducts = [];
+    let activeFilters = {
+      search: '',
+      industries: new Set(),
+      locations: new Set(),
+      priceMin: null,
+      priceMax: null,
+      sort: 'featured'
+    };
+
+    function initTailwind() {
+      // Tailwind already loaded via CDN
+    }
+
+    function populateFilterOptions() {
+      const industries = [...new Set(allProducts.map(p => p.industry))].sort();
+      const locations = [...new Set(allProducts.map(p => p.location))].sort();
+
+      const indContainer = document.getElementById('industry-filters');
+      const locContainer = document.getElementById('location-filters');
+
+      indContainer.innerHTML = '';
+      locContainer.innerHTML = '';
+
+      industries.forEach(ind => {
+        const chip = createFilterChip(ind, 'industry');
+        indContainer.appendChild(chip);
+      });
+
+      locations.forEach(loc => {
+        const chip = createFilterChip(loc, 'location');
+        locContainer.appendChild(chip);
+      });
+    }
+
+    function createFilterChip(label, type) {
+      const chip = document.createElement('button');
+      chip.className = `filter-chip text-xs px-3.5 py-1 rounded-full border border-zinc-700 bg-zinc-800 hover:border-zinc-500 text-zinc-300`;
+      chip.textContent = label;
+
+      chip.onclick = () => {
+        const set = type === 'industry' ? activeFilters.industries : activeFilters.locations;
+        if (set.has(label)) {
+          set.delete(label);
+          chip.classList.remove('active', '!bg-emerald-500', '!text-zinc-900', '!border-emerald-500');
+        } else {
+          set.add(label);
+          chip.classList.add('active', '!bg-emerald-500', '!text-zinc-900', '!border-emerald-500');
+        }
+        applyFilters();
+      };
+
+      return chip;
+    }
+
+    function applyFilters() {
+      const search = document.getElementById('search-input').value.toLowerCase().trim();
+      const min = parseInt(document.getElementById('price-min').value) || null;
+      const max = parseInt(document.getElementById('price-max').value) || null;
+
+      activeFilters.search = search;
+      activeFilters.priceMin = min;
+      activeFilters.priceMax = max;
+      activeFilters.sort = document.getElementById('sort-select').value;
+
+      let filtered = allProducts.filter(p => {
+        // Search
+        if (activeFilters.search) {
+          const hay = (p.title + ' ' + p.description + ' ' + p.industry + ' ' + p.location).toLowerCase();
+          if (!hay.includes(activeFilters.search)) return false;
+        }
+
+        // Industry
+        if (activeFilters.industries.size > 0 && !activeFilters.industries.has(p.industry)) {
+          return false;
+        }
+
+        // Location
+        if (activeFilters.locations.size > 0 && !activeFilters.locations.has(p.location)) {
+          return false;
+        }
+
+        // Price
+        if (activeFilters.priceMin !== null && p.price < activeFilters.priceMin) return false;
+        if (activeFilters.priceMax !== null && p.price > activeFilters.priceMax) return false;
+
+        return true;
+      });
+
+      // Sorting
+      const sort = activeFilters.sort;
+      if (sort === 'price-low') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sort === 'price-high') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sort === 'leads-high') {
+        filtered.sort((a, b) => b.leadCount - a.leadCount);
+      } else if (sort === 'newest') {
+        filtered.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+      } else {
+        // featured first
+        filtered.sort((a, b) => {
+          if (a.featured && !b.featured) return -1;
+          if (!a.featured && b.featured) return 1;
+          return b.leadCount - a.leadCount;
+        });
+      }
+
+      renderMarketplaceGrid(filtered);
+    }
+
+    function renderMarketplaceGrid(filteredProducts) {
+      const container = document.getElementById('market-grid');
+      const noResults = document.getElementById('no-results');
+      container.innerHTML = '';
+
+      const countEl = document.getElementById('results-count');
+      if (window.updateResultsCount) {
+        window.updateResultsCount(filteredProducts.length);
+      } else {
+        countEl.textContent = filteredProducts.length;
+      }
+
+      if (filteredProducts.length === 0) {
+        noResults.classList.remove('hidden');
+        return;
+      } else {
+        noResults.classList.add('hidden');
+      }
+
+      filteredProducts.forEach(product => {
+        const card = (window.Segregative && window.Segregative.createProductCard) 
+          ? window.Segregative.createProductCard(product) 
+          : createFallbackCard(product);
+        container.appendChild(card);
+      });
+    }
+
+    function createFallbackCard(product) {
+      // Fallback if global not ready yet
+      const card = document.createElement('div');
+      card.className = `product-card bg-zinc-900 rounded-2xl p-5 flex flex-col border border-zinc-800`;
+      const priceFormatted = product.price.toLocaleString('en-IN');
+
+      card.innerHTML = `
+        <div class="flex-1">
+          <div class="font-semibold text-lg leading-tight pr-2">${product.title}</div>
+          <div class="mt-3 text-sm text-zinc-400 line-clamp-3">${product.description}</div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <div class="text-xs px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700">${product.industry}</div>
+            <div class="text-xs px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700">${product.location}</div>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-end justify-between">
+          <div>
+            <div class="text-xs text-zinc-400">LEADS</div>
+            <div class="font-semibold tabular-nums text-xl">${product.leadCount.toLocaleString()}</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-zinc-400">PRICE</div>
+            <div class="font-semibold text-2xl">₹${priceFormatted}</div>
+          </div>
+        </div>
+        <button class="buy-btn mt-5 w-full py-3 rounded-xl font-semibold bg-white text-zinc-900 hover:bg-zinc-100 active:bg-zinc-200 transition text-sm">
+          Buy &amp; Download
+        </button>
+      `;
+
+      card.querySelector('.buy-btn').onclick = () => window.Segregative.openPurchaseModal(product);
+      return card;
+    }
+
+    function setupFilterListeners() {
+      const search = document.getElementById('search-input');
+      const priceMin = document.getElementById('price-min');
+      const priceMax = document.getElementById('price-max');
+      const sort = document.getElementById('sort-select');
+      const clearBtn = document.getElementById('clear-filters');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      const trigger = () => applyFilters();
+
+      search.addEventListener('input', trigger);
+      priceMin.addEventListener('input', trigger);
+      priceMax.addEventListener('input', trigger);
+      sort.addEventListener('change', trigger);
+
+      clearBtn.onclick = () => {
+        search.value = '';
+        priceMin.value = '';
+        priceMax.value = '';
+        activeFilters.industries.clear();
+        activeFilters.locations.clear();
+
+        // Deselect chips
+        document.querySelectorAll('#industry-filters .filter-chip, #location-filters .filter-chip')
+          .forEach(c => c.classList.remove('active', '!bg-emerald-500', '!text-zinc-900', '!border-emerald-500'));
+
+        document.getElementById('sort-select').value = 'featured';
+        activeFilters.sort = 'featured';
+        applyFilters();
+      };
+
+      if (resetBtn) resetBtn.onclick = () => clearBtn.click();
+    }
+
+    function initMarketplace() {
+      initTailwind();
+      window.Segregative.initCommonUI('marketplace');
+
+      // Load products
+      allProducts = window.Segregative.loadProducts();
+
+      // Render initial filters + grid
+      populateFilterOptions();
+      renderMarketplaceGrid(allProducts);
+
+      // Listeners
+      setupFilterListeners();
+
+      // Make createProductCard available for marketplace cards
+      if (!window.createProductCard) {
+        // If home hasn't loaded yet, define a simple version
+        window.createProductCard = createFallbackCard;
+      }
+
+      // Initial count (animated)
+      const resultsEl = document.getElementById('results-count');
+      if (window.SegFuturistic && resultsEl) {
+        resultsEl.textContent = '0';
+        setTimeout(() => {
+          window.SegFuturistic.animateCounter(resultsEl, allProducts.length, { duration: 780 });
+        }, 180);
+      } else {
+        resultsEl.textContent = allProducts.length;
+      }
+
+      // Animate marketplace heading
+      const marketHeading = document.getElementById('marketplace-heading');
+      if (marketHeading && window.SegFuturistic) {
+        window.SegFuturistic.animateTextReveal(marketHeading, {
+          type: 'word',
+          delay: 55,
+          glow: true
+        });
+      }
+
+      // === Rich futuristic effects on all marketplace cards ===
+      setTimeout(() => {
+        const grid = document.getElementById('market-grid');
+        if (grid && window.SegFuturistic) {
+          grid.querySelectorAll('.product-card').forEach(card => {
+            window.SegFuturistic.addScanLine(card);
+            window.SegFuturistic.addShimmer(card);
+            card.classList.add('rich-glow');
+          });
+        }
+      }, 120);
+
+      // Helper to animate the results count when filters change
+      window.updateResultsCount = function(newCount) {
+        if (!resultsEl || !window.SegFuturistic) {
+          resultsEl.textContent = newCount;
+          return;
+        }
+        // Quick counter animation on the number
+        const current = parseInt(resultsEl.textContent) || 0;
+        resultsEl.style.transition = 'color 120ms';
+        resultsEl.style.color = '#a3e635';
+
+        window.SegFuturistic.animateCounter(resultsEl, newCount, { duration: 420 });
+
+        setTimeout(() => {
+          if (resultsEl) resultsEl.style.color = '';
+        }, 520);
+      };
+    }
+
+    window.addEventListener('DOMContentLoaded', initMarketplace);
+  </script>
+</body>
+</html>

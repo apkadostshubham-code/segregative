@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog • Segregative — Insights on Clean Data &amp; High-Intent Leads</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    :root { font-family: 'Inter', system_ui, sans-serif; }
+    .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+
+  <div class="tail-container max-w-screen-2xl mx-auto px-6 pt-8 pb-4">
+    <div class="flex items-center justify-between mb-8">
+      <div class="space-y-2">
+        <div class="uppercase tracking-[1.5px] text-xs text-emerald-400 font-medium">KNOWLEDGE BASE</div>
+        <h1 id="blog-heading" class="text-5xl font-semibold tracking-tight">The Segregative Blog</h1>
+        <p class="mt-2 text-xl text-zinc-400 max-w-md leading-relaxed">Real talk on clean data, high-intent leads, and how we separate signal from noise.</p>
+      </div>
+      <div class="hidden md:block">
+        <div class="px-4 py-2 rounded-2xl border border-zinc-800 bg-zinc-900 text-sm flex items-center gap-2">
+          <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+          <span class="text-emerald-400 font-medium">Fresh insights every week</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="max-w-screen-2xl mx-auto px-6 pb-8">
+    <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
+      <!-- Search -->
+      <div class="w-full lg:w-96">
+        <input id="blog-search" type="text" placeholder="Search articles..." 
+               class="input w-full px-5 py-3 rounded-2xl text-sm placeholder:text-zinc-500">
+      </div>
+
+      <!-- Categories -->
+      <div class="flex flex-wrap gap-2" id="blog-categories">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Grid -->
+  <div class="max-w-screen-2xl mx-auto px-6 pb-16">
+    <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically by JS -->
+    </div>
+
+    <div id="no-blog-results" class="hidden mt-12 text-center py-12 border border-zinc-800 rounded-2xl">
+      <div class="text-lg text-zinc-400">No articles match your search.</div>
+      <button id="reset-blog-filters" class="mt-4 text-sm text-emerald-400 hover:underline">Clear filters</button>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="max-w-screen-2xl mx-auto px-6 pb-20">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-10 md:p-12 flex flex-col md:flex-row items-center gap-8 rich-glow holo-border">
+      <div class="flex-1">
+        <div class="uppercase text-emerald-400 text-xs tracking-[1.5px] font-medium mb-2">STAY IN THE KNOW</div>
+        <div class="text-3xl font-semibold tracking-tight">Get the cleanest data insights straight to your inbox.</div>
+        <p class="mt-2 text-zinc-400">Monthly deep-dives. Zero spam. Unsubscribe anytime.</p>
+      </div>
+      <div class="w-full md:w-auto">
+        <form id="blog-newsletter" class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <input type="email" required placeholder="you@company.com" 
+                 class="input px-5 py-3 rounded-2xl text-sm w-full md:w-72">
+          <button type="submit" 
+                  class="px-8 py-3 bg-white text-zinc-950 font-semibold rounded-2xl hover:bg-zinc-100 transition whitespace-nowrap">
+            Subscribe
+          </button>
+        </form>
+        <div class="text-[10px] text-zinc-500 mt-2">We respect your inbox. No noise, only signal.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Post Modal -->
+  <div id="blog-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-[150] items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-hidden flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-8 py-5 border-b border-zinc-800 flex items-center justify-between">
+        <div id="modal-meta" class="flex items-center gap-3 text-sm text-zinc-400"></div>
+        <button id="modal-close" class="text-2xl text-zinc-400 hover:text-white leading-none">&times;</button>
+      </div>
+
+      <div class="overflow-y-auto p-8 md:p-10 flex-1" id="modal-body">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="border-t border-zinc-800 px-8 py-5 text-xs text-zinc-400 flex items-center justify-between">
+        <div>Share this insight</div>
+        <div class="flex gap-4 text-emerald-400">
+          <span class="cursor-pointer hover:text-emerald-300">LinkedIn</span>
+          <span class="cursor-pointer hover:text-emerald-300">Twitter</span>
+          <span class="cursor-pointer hover:text-emerald-300">Email</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/futuristic.js"></script>
+  <script>
+    // Blog data
+    const blogPosts = [
+      {
+        id: 1,
+        title: "How We Curate 58,000+ Verified Leads Every Month",
+        excerpt: "Behind the scenes of our 3-layer verification process and why most purchased lists fail within the first 30 days.",
+        category: "Behind the Scenes",
+        date: "Apr 12, 2026",
+        readTime: "11 min",
+        image: "bg-gradient-to-br from-emerald-500/10 to-teal-500/10",
+        content: `
+          <div class="prose prose-invert max-w-none">
+            <p class="text-lg text-zinc-300">Every month our team manually reviews and enriches tens of thousands of records. Here’s exactly how we do it without cutting corners.</p>
+            
+            <h3 class="text-white mt-8">Layer 1: AI Pre-Filtering</h3>
+            <p>We run every incoming record through multiple enrichment APIs and our own deduplication engine. This alone removes 35-40% of low-quality data.</p>
+            
+            <h3 class="text-white mt-8">Layer 2: Human Verification</h3>
+            <p>Our research team spot-checks 15% of every batch. If accuracy drops below 96%, the entire batch goes back for reprocessing.</p>
+            
+            <h3 class="text-white mt-8">Layer 3: Intent Signals</h3>
+            <p>We cross-reference recent job changes, funding news, hiring spikes, and technology usage. This is what turns a “contact” into a high-intent lead.</p>
+            
+            <div class="my-8 p-5 border border-emerald-500/20 bg-emerald-950/30 rounded-2xl">
+              <strong class="text-emerald-400">Pro tip:</strong> The best results come when clients give us a precise ICP instead of “everyone in fintech”.
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        title: "The Hidden Cost of Cheap Lead Lists",
+        excerpt: "Most teams lose 3-4× the cost of a bad list in wasted sales time and damaged sender reputation. Here’s the real math.",
+        category: "Data Quality",
+        date: "Apr 8, 2026",
+        readTime: "8 min",
+        image: "bg-gradient-to-br from-amber-500/10 to-orange-500/10",
+        content: `
+          <div class="prose prose-invert max-w-none">
+            <p>We analyzed 47 clients who previously used cheap lead providers. The average cost of bad data was 3.8× higher than the original purchase price.</p>
+            
+            <h3 class="text-white mt-8">Where the money actually goes</h3>
+            <ul>
+              <li>45% — Wasted sales development time</li>
+              <li>28% — Lower reply rates damaging domain reputation</li>
+              <li>19% — Missed opportunities from stale contacts</li>
+              <li>8% — Direct refund or replacement requests</li>
+            </ul>
+            
+            <p class="mt-6">Clean, verified data isn’t an expense. It’s one of the highest-ROI investments a growth team can make.</p>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        title: "7 Signals That a Lead Is Actually Ready to Buy",
+        excerpt: "Stop chasing job titles. These are the real behavioral and firmographic signals we look for in every list we deliver.",
+        category: "Lead Generation",
+        date: "Apr 3, 2026",
+        readTime: "14 min",
+        image: "bg-gradient-to-br from-sky-500/10 to-indigo-500/10",
+        content: `
+          <div class="prose prose-invert max-w-none">
+            <p>After analyzing over 120,000 closed-won deals from our clients, these 7 signals consistently outperformed traditional job title targeting by 3–6×.</p>
+            
+            <ol class="mt-6">
+              <li><strong>Recent funding round</strong> (within 90 days)</li>
+              <li><strong>Hiring spike in the exact role</strong> your product supports</li>
+              <li><strong>Technology stack change</strong> (e.g. moving off Salesforce)</li>
+              <li><strong>Leadership change</strong> in the buying committee</li>
+              <li><strong>Competitor mention</strong> in job descriptions or Glassdoor reviews</li>
+              <li><strong>Website traffic surge</strong> + new pricing page</li>
+              <li><strong>Intent data from multiple sources</strong> converging</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        title: "Why Most “Bought” Lists Die After 30 Days",
+        excerpt: "The brutal truth about data decay and how we build lists that stay valuable for 6+ months.",
+        category: "Data Quality",
+        date: "Mar 28, 2026",
+        readTime: "9 min",
+        image: "bg-gradient-to-br from-rose-500/10 to-red-500/10",
+        content: `
+          <div class="prose prose-invert max-w-none">
+            <p>Industry average email decay rate is 2.1% per month. For cheap lists it can be as high as 8–12% in the first 30 days.</p>
+            
+            <p>We solve this by only delivering contacts that have been verified in the last 45 days and by giving clients a live “freshness score” for every list.</p>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        title: "Building a 10x Outreach Engine with Precision Data",
+        excerpt: "How one of our clients went from 2.4% reply rate to 19% using our hyper-targeted lists + their own messaging.",
+        category: "Case Study",
+        date: "Mar 21, 2026",
+        readTime: "12 min",
+        image: "bg-gradient-to-br from-violet-500/10 to-purple-500/10",
+        content: `
+          <div class="prose prose-invert max-w-none">
+            <p>Client: Series B SaaS company selling to marketing agencies.</p>
+            <p>Previous approach: Bought 3 generic lists + spray and pray.</p>
+            <p>Result after switching to Segregative: 8.2× more qualified meetings in the first quarter.</p>
+            
+            <p class="mt-4">The secret wasn’t better copy. It was finally having the right people at the right companies at the right moment.</p>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        title: "The Future of B2B Data: Intent Over Volume",
+        excerpt: "Why 2026 will be the year volume-based lead lists become obsolete and what replaces them.",
+        category: "Industry Insights",
+        date: "Mar 15, 2026",
+        readTime: "7 min",
+        image: "bg-gradient-to-br from-teal-500/10 to-emerald-500/10",
+        content: `
+          <div class="prose prose-invert max-w-none">
+            <p>AI is making it trivial to generate millions of contacts. The real moat is knowing which 200 of those contacts are actually in-market right now.</p>
+            
+            <p>We believe the winners in the next 3 years will be the companies that treat data quality as a product, not a procurement line item.</p>
+          </div>
+        `
+      }
+    ];
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function initBlog() {
+      window.Segregative.initCommonUI('blog');
+
+      const heading = document.getElementById('blog-heading');
+      if (heading && window.SegFuturistic) {
+        window.SegFuturistic.animateTextReveal(heading, { type: 'word', delay: 45, glow: true });
+      }
+
+      // Setup categories
+      setupCategories();
+
+      // Render initial grid
+      renderBlogGrid(blogPosts);
+
+      // Search
+      const searchInput = document.getElementById('blog-search');
+      searchInput.addEventListener('input', () => {
+        currentSearch = searchInput.value.toLowerCase().trim();
+        filterAndRender();
+      });
+
+      // Reset filters
+      document.getElementById('reset-blog-filters').addEventListener('click', () => {
+        currentSearch = '';
+        currentFilter = 'all';
+        searchInput.value = '';
+        document.querySelectorAll('#blog-categories button').forEach(b => b.classList.remove('active', '!bg-emerald-500', '!text-zinc-900'));
+        document.querySelector('#blog-categories button[data-cat="all"]').classList.add('active', '!bg-emerald-500', '!text-zinc-900');
+        filterAndRender();
+      });
+
+      // Newsletter
+      document.getElementById('blog-newsletter').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button');
+        const original = btn.textContent;
+        btn.textContent = 'Subscribed!';
+        btn.disabled = true;
+        
+        if (window.SegFuturistic) {
+          const container = e.target.closest('.rich-glow');
+          if (container) window.SegFuturistic.triggerDataBurst(container);
+        }
+
+        setTimeout(() => {
+          e.target.reset();
+          btn.textContent = original;
+          btn.disabled = false;
+          if (window.Segregative) window.Segregative.showToast('Welcome to the signal. First issue drops next week.');
+        }, 1400);
+      });
+
+      // Add rich effects to hero area
+      setTimeout(() => {
+        const heroArea = document.querySelector('.tail-container');
+        if (heroArea && window.SegFuturistic) {
+          window.SegFuturistic.createFloatingNodes(heroArea, 4);
+        }
+      }, 300);
+    }
+
+    function setupCategories() {
+      const container = document.getElementById('blog-categories');
+      const categories = ['all', ...new Set(blogPosts.map(p => p.category))];
+
+      container.innerHTML = '';
+
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = `filter-chip text-sm px-4 py-1.5 rounded-full border border-zinc-700 bg-zinc-800 hover:border-zinc-500 text-zinc-300 ${cat === 'all' ? 'active !bg-emerald-500 !text-zinc-900 !border-emerald-500' : ''}`;
+        btn.textContent = cat === 'all' ? 'All Insights' : cat;
+        btn.dataset.cat = cat;
+
+        btn.addEventListener('click', () => {
+          currentFilter = cat;
+          document.querySelectorAll('#blog-categories button').forEach(b => 
+            b.classList.remove('active', '!bg-emerald-500', '!text-zinc-900', '!border-emerald-500')
+          );
+          btn.classList.add('active', '!bg-emerald-500', '!text-zinc-900', '!border-emerald-500');
+          filterAndRender();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function filterAndRender() {
+      let filtered = blogPosts;
+
+      if (currentFilter !== 'all') {
+        filtered = filtered.filter(p => p.category === currentFilter);
+      }
+
+      if (currentSearch) {
+        filtered = filtered.filter(p => 
+          p.title.toLowerCase().includes(currentSearch) || 
+          p.excerpt.toLowerCase().includes(currentSearch)
+        );
+      }
+
+      renderBlogGrid(filtered);
+    }
+
+    function renderBlogGrid(posts) {
+      const grid = document.getElementById('blog-grid');
+      const noResults = document.getElementById('no-blog-results');
+      grid.innerHTML = '';
+
+      if (posts.length === 0) {
+        noResults.classList.remove('hidden');
+        return;
+      } else {
+        noResults.classList.add('hidden');
+      }
+
+      posts.forEach(post => {
+        const card = document.createElement('div');
+        card.className = `product-card premium-card rich-glow bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden cursor-pointer flex flex-col h-full`;
+
+        card.innerHTML = `
+          <div class="h-40 ${post.image} flex items-center justify-center relative">
+            <div class="text-center">
+              <div class="text-[10px] uppercase tracking-[1.5px] text-emerald-400 mb-1">${post.category}</div>
+              <div class="text-xs text-zinc-400">${post.date} • ${post.readTime}</div>
+            </div>
+            <div class="absolute top-4 right-4 px-2.5 py-0.5 text-[10px] rounded bg-black/40 backdrop-blur text-emerald-400 border border-emerald-500/30">
+              ${post.readTime}
+            </div>
+          </div>
+          
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="blog-card-title font-semibold text-xl leading-tight mb-3">${post.title}</h3>
+            <p class="text-sm text-zinc-400 line-clamp-3 flex-1">${post.excerpt}</p>
+            
+            <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs">
+              <div class="text-emerald-400 font-medium">Read article →</div>
+              <div class="text-zinc-500">${post.date}</div>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openBlogModal(post));
+
+        // Apply rich effects
+        setTimeout(() => {
+          if (window.SegFuturistic) {
+            window.SegFuturistic.addScanLine(card);
+            window.SegFuturistic.addShimmer(card);
+          }
+
+          // Animate title
+          const title = card.querySelector('.blog-card-title');
+          if (title && window.SegFuturistic) {
+            window.SegFuturistic.animateTextReveal(title, {
+              type: 'word',
+              delay: 28,
+              glow: true
+            });
+          }
+        }, 80);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openBlogModal(post) {
+      const modal = document.getElementById('blog-modal');
+      const body = document.getElementById('modal-body');
+      const meta = document.getElementById('modal-meta');
+
+      meta.innerHTML = `
+        <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs">${post.category}</span>
+        <span>${post.date} • ${post.readTime}</span>
+      `;
+
+      body.innerHTML = `
+        <h2 class="text-3xl font-semibold tracking-tight mb-4">${post.title}</h2>
+        <div class="text-sm text-emerald-400 mb-6">By Segregative Research Team</div>
+        
+        <div class="prose prose-invert max-w-none text-[15px] leading-relaxed">
+          ${post.content}
+        </div>
+        
+        <div class="mt-10 pt-8 border-t border-zinc-800 text-sm text-zinc-400">
+          Found this useful? <span class="text-emerald-400 cursor-pointer hover:underline" onclick="document.getElementById('blog-modal').classList.add('hidden'); document.getElementById('blog-newsletter').scrollIntoView({behavior:'smooth'})">Subscribe for more</span>.
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Apply rich text animations inside modal
+      setTimeout(() => {
+        const modalTitle = body.querySelector('h2');
+        if (modalTitle && window.SegFuturistic) {
+          window.SegFuturistic.animateTextReveal(modalTitle, { type: 'word', delay: 35, glow: true });
+        }
+
+        // Animate headings inside the post
+        body.querySelectorAll('h3').forEach((h, i) => {
+          if (window.SegFuturistic) {
+            setTimeout(() => {
+              window.SegFuturistic.animateTextReveal(h, { type: 'word', delay: 40, glow: true });
+            }, 420 + i * 120);
+          }
+        });
+      }, 120);
+
+      // Close handlers
+      document.getElementById('modal-close').onclick = () => {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      };
+
+      modal.onclick = (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('flex');
+          modal.classList.add('hidden');
+        }
+      };
+    }
+
+    window.addEventListener('DOMContentLoaded', initBlog);
+  </script>
+</body>
+</html>

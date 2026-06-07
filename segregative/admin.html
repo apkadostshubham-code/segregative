@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal • Segregative</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    :root { font-family: 'Inter', system_ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+  <!-- Nav injected by JS -->
+
+  <div class="max-w-screen-2xl mx-auto px-6 pt-8 pb-16">
+    
+    <!-- Auth / Account Container -->
+    <div id="account-container">
+      <!-- Fallback static login form (in case JS is slow or has error) -->
+      <div id="fallback-login" class="max-w-md mx-auto mt-10 bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+        <div class="text-center mb-6">
+          <div class="mx-auto w-12 h-12 rounded-2xl bg-emerald-500 flex items-center justify-center mb-4">
+            <span class="font-bold text-xl text-zinc-950">S</span>
+          </div>
+          <h1 class="text-2xl font-semibold">Login to Segregative</h1>
+          <p class="text-zinc-400 mt-1">Enter any email to continue (demo mode)</p>
+        </div>
+
+        <form id="static-login-form" class="space-y-4">
+          <div>
+            <label class="text-xs text-zinc-400 block mb-1.5">Email Address</label>
+            <input type="email" id="static-email" required class="input w-full px-4 py-3 rounded-2xl" placeholder="you@example.com" value="demo@client.com">
+          </div>
+          <div>
+            <label class="text-xs text-zinc-400 block mb-1.5">Password (any works)</label>
+            <input type="password" id="static-password" required class="input w-full px-4 py-3 rounded-2xl" value="demo123">
+          </div>
+          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold py-3 rounded-2xl transition">
+            Login
+          </button>
+        </form>
+
+        <div id="static-login-error" class="hidden mt-3 p-2 bg-red-900/30 border border-red-500 text-red-300 text-sm rounded-xl"></div>
+      </div>
+    </div>
+
+
+
+      <!-- Admin-Only Sections Wrapper - Only visible to admin email -->
+      <div id="admin-only-sections" style="display: none;">
+
+      <!-- Quick Analytics (integrated from backend-ready admin module) -->
+      <div class="admin-stats-grid mb-8">
+        <div class="stat-card">
+          <h3 class="text-xs text-zinc-400 mb-1">Total Revenue</h3>
+          <p id="stat-revenue" class="text-2xl font-semibold text-emerald-400">—</p>
+        </div>
+        <div class="stat-card">
+          <h3 class="text-xs text-zinc-400 mb-1">Active Files</h3>
+          <p id="stat-total" class="text-2xl font-semibold text-sky-400">—</p>
+        </div>
+        <div class="stat-card">
+          <h3 class="text-xs text-zinc-400 mb-1">Total Leads</h3>
+          <p id="stat-leads" class="text-2xl font-semibold text-purple-400">—</p>
+        </div>
+      </div>
+
+      <style>
+        .admin-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+        .stat-card { background: rgba(255,255,255,0.04); padding: 1rem 1.25rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
+        .data-table th, .data-table td { padding: 0.9rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; line-height: 1.55; }
+        .data-table td { word-spacing: 0.02em; }
+        .data-table th { color: #64748b; font-weight: 500; }
+      </style>
+
+      <!-- Rich admin content lives inside the single #admin-only-sections wrapper -->
+      <div class="admin-rich-content">
+        <!-- Upload New List -->
+        <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-7 mb-8">
+          <div id="admin-publish-heading" class="font-semibold text-lg mb-4">Publish New Lead List</div>
+
+        <form id="upload-form" class="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
+          <div class="md:col-span-2">
+            <label class="text-xs text-zinc-400 block mb-1">Title <span class="text-red-400">*</span></label>
+            <input required id="title" class="input w-full px-4 py-2.5 rounded-2xl text-sm" placeholder="e.g. USA Dental Clinics Leads 2026">
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="text-xs text-zinc-400 block mb-1">Description <span class="text-red-400">*</span></label>
+            <textarea required id="description" rows="3" class="input w-full px-4 py-2.5 rounded-2xl text-sm" placeholder="What does this list contain? Who is it best for?"></textarea>
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 block mb-1">Industry <span class="text-red-400">*</span></label>
+            <select id="industry" class="input w-full px-4 py-2.5 rounded-2xl text-sm">
+              <option>Healthcare</option>
+              <option>SaaS</option>
+              <option>Finance</option>
+              <option>Real Estate</option>
+              <option>E-commerce</option>
+              <option>Marketing</option>
+              <option>Education</option>
+              <option>Manufacturing</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 block mb-1">Location <span class="text-red-400">*</span></label>
+            <input required id="location" class="input w-full px-4 py-2.5 rounded-2xl text-sm" placeholder="United States / India / Europe / Global">
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 block mb-1">Tech Stack (optional)</label>
+            <input id="tech-stack" class="input w-full px-4 py-2.5 rounded-2xl text-sm" placeholder="Shopify, Salesforce, etc.">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1">Lead Count <span class="text-red-400">*</span></label>
+              <input required type="number" id="lead-count" class="input w-full px-4 py-2.5 rounded-2xl text-sm" placeholder="12450">
+            </div>
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1">Price (₹) <span class="text-red-400">*</span></label>
+              <input required type="number" id="price" class="input w-full px-4 py-2.5 rounded-2xl text-sm" placeholder="2499">
+            </div>
+          </div>
+
+          <div class="md:col-span-2 flex items-center gap-4">
+            <label class="flex items-center gap-2 text-sm cursor-pointer">
+              <input type="checkbox" id="featured" class="accent-emerald-500 w-4 h-4">
+              <span>Feature on Home page</span>
+            </label>
+
+            <div class="flex-1"></div>
+
+            <button type="submit" 
+                    class="px-7 py-2.5 rounded-2xl bg-white hover:bg-zinc-100 font-semibold text-sm text-zinc-950">
+              Publish to Marketplace
+            </button>
+          </div>
+
+          <div class="md:col-span-2 text-[10px] text-zinc-400">
+            Note: For demo purposes the actual Excel file is not stored. On purchase a realistic sample CSV matching the theme will be generated. In production connect to Supabase/Firebase Storage.
+          </div>
+        </form>
+      </div>
+
+      <!-- Inventory Management (from provided Admin Dashboard Module) -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+        <h3 class="font-semibold mb-3">Inventory Management</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>File Title</th>
+              <th>Leads</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-tbody">
+            <!-- Populated dynamically from products -->
+          </tbody>
+        </table>
+        <div class="text-[10px] text-zinc-500 mt-3">Simulate a webhook delivery by clicking "Simulate Delivery" on any row.</div>
+      </div>
+
+      <!-- Close the admin-only wrapper here if this is the end of admin sections -->
+      </div> <!-- /#admin-only-sections -->
+
+      <!-- Old heavy admin content will be conditionally shown by JS for admin users only -->
+      <div id="admin-only-tools" class="hidden">
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- 1. COLOR CONTROLS -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+            <div class="font-semibold mb-4 flex items-center gap-2">
+              <span>🎨 Theme Colors</span>
+            </div>
+            
+            <div class="space-y-4">
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1.5">Primary / Accent</label>
+                <div class="flex items-center gap-3">
+                  <input type="color" id="color-primary" value="#10b981" class="w-12 h-10 rounded-lg border border-zinc-700 bg-transparent cursor-pointer">
+                  <input type="text" id="color-primary-text" value="#10b981" class="input flex-1 px-3 py-2 text-sm rounded-xl font-mono">
+                </div>
+              </div>
+              
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1.5">Secondary Accent</label>
+                <div class="flex items-center gap-3">
+                  <input type="color" id="color-accent" value="#a3e635" class="w-12 h-10 rounded-lg border border-zinc-700 bg-transparent cursor-pointer">
+                  <input type="text" id="color-accent-text" value="#a3e635" class="input flex-1 px-3 py-2 text-sm rounded-xl font-mono">
+                </div>
+              </div>
+              
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1.5">Background</label>
+                <div class="flex items-center gap-3">
+                  <input type="color" id="color-bg" value="#09090b" class="w-12 h-10 rounded-lg border border-zinc-700 bg-transparent cursor-pointer">
+                  <input type="text" id="color-bg-text" value="#09090b" class="input flex-1 px-3 py-2 text-sm rounded-xl font-mono">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. TEXT EDITOR (Expanded) -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+            <div class="font-semibold mb-4">✏️ Key Texts</div>
+            
+            <div class="space-y-4 text-sm">
+              <!-- Home -->
+              <div class="border-b border-zinc-700 pb-3">
+                <div class="text-emerald-400 text-xs mb-2">HOME PAGE</div>
+                <div class="space-y-2">
+                  <div><label class="text-xs text-zinc-400">Hero Line 1</label><input id="text-hero-1" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm"></div>
+                  <div><label class="text-xs text-zinc-400">Hero Line 2</label><input id="text-hero-2" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm"></div>
+                  <div><label class="text-xs text-zinc-400">Hero Line 3</label><input id="text-hero-3" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm"></div>
+                  <div><label class="text-xs text-zinc-400">Featured Title</label><input id="text-featured" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm"></div>
+                  <div><label class="text-xs text-zinc-400">How It Works Title</label><input id="text-how" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm"></div>
+                </div>
+              </div>
+
+              <!-- How it Works Steps -->
+              <div class="border-b border-zinc-700 pb-3">
+                <div class="text-emerald-400 text-xs mb-2">HOW IT WORKS STEPS</div>
+                <div class="space-y-2">
+                  <div><label class="text-xs text-zinc-400">Step 1 Title</label><input id="text-step1-title" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm" placeholder="Select Your List"></div>
+                  <div><label class="text-xs text-zinc-400">Step 1 Desc</label><input id="text-step1-desc" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm"></div>
+                  <div><label class="text-xs text-zinc-400">Step 2 Title</label><input id="text-step2-title" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm" placeholder="Pay Securely"></div>
+                  <div><label class="text-xs text-zinc-400">Step 2 Desc</label><input id="text-step2-desc" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm"></div>
+                  <div><label class="text-xs text-zinc-400">Step 3 Title</label><input id="text-step3-title" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm" placeholder="Download"></div>
+                  <div><label class="text-xs text-zinc-400">Step 3 Desc</label><input id="text-step3-desc" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm"></div>
+                </div>
+              </div>
+
+              <!-- About -->
+              <div>
+                <div class="text-emerald-400 text-xs mb-2">ABOUT PAGE</div>
+                <div><label class="text-xs text-zinc-400">Headline</label><input id="text-about-headline" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm"></div>
+                <div class="mt-1"><label class="text-xs text-zinc-400">Intro Text</label><textarea id="text-about-intro" class="input w-full px-3 py-1.5 rounded-xl text-sm" rows="2"></textarea></div>
+              </div>
+
+              <!-- Other Pages -->
+              <div>
+                <div class="text-emerald-400 text-xs mb-2">OTHER PAGES</div>
+                <div class="grid grid-cols-1 gap-2">
+                  <div><label class="text-xs text-zinc-400">Marketplace Heading</label><input id="text-marketplace" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm" placeholder="Marketplace"></div>
+                  <div><label class="text-xs text-zinc-400">Blog Heading</label><input id="text-blog" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm" placeholder="The Segregative Blog"></div>
+                  <div><label class="text-xs text-zinc-400">Legal Center Heading</label><input id="text-legal" type="text" class="input w-full px-3 py-1.5 rounded-xl text-sm" placeholder="Legal Center"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. DRAG & DROP REORDER -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+            <div class="font-semibold mb-3">📦 Drag to Reorder Featured</div>
+            <p class="text-xs text-zinc-400 mb-3">Drag cards to change order on the homepage.</p>
+            
+            <div id="design-drag-container" class="space-y-2 min-h-[140px] bg-zinc-900 border border-zinc-800 rounded-xl p-2">
+              <!-- Dynamically populated draggable items -->
+            </div>
+            
+            <div class="text-[10px] text-zinc-500 mt-2">Changes are applied when you click "Apply to Live Site"</div>
+          </div>
+
+          <!-- 4. VISIBILITY TOGGLES -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+            <div class="font-semibold mb-3">👁️ Section Visibility (Homepage)</div>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="vis-hero" checked class="accent-emerald-500"> Hero Section</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="vis-stats" checked class="accent-emerald-500"> Stats Bar</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="vis-featured" checked class="accent-emerald-500"> Featured Lists</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="vis-how" checked class="accent-emerald-500"> How It Works</label>
+            </div>
+            <div class="text-[10px] text-zinc-500 mt-2">Toggle sections on/off live.</div>
+          </div>
+
+          <!-- 5. CUSTOM IMAGES -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+            <div class="font-semibold mb-3">🖼️ Custom Images</div>
+            
+            <div class="space-y-4 text-sm">
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1">Custom Logo</label>
+                <input type="file" id="upload-logo" accept="image/*" class="text-xs">
+                <div id="logo-preview" class="mt-1 text-xs text-emerald-400"></div>
+              </div>
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1">Hero Background Image</label>
+                <input type="file" id="upload-bg" accept="image/*" class="text-xs">
+                <div id="bg-preview" class="mt-1 text-xs text-emerald-400"></div>
+              </div>
+            </div>
+            <div class="text-[10px] text-zinc-500 mt-3">Images are stored locally in your browser.</div>
+          </div>
+
+          <!-- 6. FONT & BUTTON STYLES -->
+          <div class="lg:col-span-3 bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+            <div class="font-semibold mb-3">🔤 Advanced Styles</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1">Font Family</label>
+                <select id="style-font" class="input w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="Inter, system-ui, sans-serif">Inter (Default)</option>
+                  <option value="'Space Grotesk', Inter, system-ui, sans-serif">Space Grotesk (Modern)</option>
+                  <option value="system-ui, -apple-system, sans-serif">System UI</option>
+                  <option value="'SF Mono', monospace">Mono (Tech)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1">Button Style</label>
+                <select id="style-button" class="input w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="rounded-xl">Rounded (Default)</option>
+                  <option value="rounded-2xl">More Rounded</option>
+                  <option value="rounded-lg">Slightly Rounded</option>
+                  <option value="rounded-full">Pill</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1">Button Shadow</label>
+                <select id="style-button-shadow" class="input w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="none">None</option>
+                  <option value="0 1px 3px rgba(0,0,0,0.1)">Subtle</option>
+                  <option value="0 4px 6px -1px rgba(0,0,0,0.1)">Medium</option>
+                  <option value="0 10px 15px -3px rgba(0,0,0,0.1)">Strong</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-6 text-xs text-zinc-400 bg-zinc-900/60 p-3 rounded-xl border border-zinc-800">
+          <strong>Pro tip:</strong> Click <span class="text-emerald-400">"Apply to Live Site"</span> to save. 
+          Changes affect <strong>Home, About, and other pages</strong> automatically (via shared localStorage). 
+          Open the homepage in another tab to see live updates.
+        </div>
+      </div>
+
+      <!-- Existing Listings -->
+      <div>
+        <div class="flex items-center justify-between mb-3 px-1">
+          <div id="admin-published-heading" class="font-semibold">Published Lists</div>
+          <div class="text-xs text-zinc-400" id="list-count"></div>
+        </div>
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs text-zinc-400 border-b border-zinc-800">
+                <th class="px-5 py-3 font-normal">Title</th>
+                <th class="px-4 py-3 font-normal hidden md:table-cell">Industry / Location</th>
+                <th class="px-4 py-3 font-normal text-right">Leads</th>
+                <th class="px-4 py-3 font-normal text-right">Price</th>
+                <th class="px-4 py-3 font-normal w-12"></th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body" class="divide-y divide-zinc-800">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 bg-black/70 z-[110] items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 w-full max-w-lg rounded-2xl p-6">
+      <div class="font-semibold text-lg mb-4">Edit Listing</div>
+
+      <form id="edit-form">
+        <input type="hidden" id="edit-id">
+
+        <div class="space-y-4">
+          <div>
+            <label class="text-xs text-zinc-400">Title</label>
+            <input required id="edit-title" class="input w-full px-4 py-2 rounded-xl text-sm mt-1">
+          </div>
+          <div>
+            <label class="text-xs text-zinc-400">Description</label>
+            <textarea required id="edit-description" rows="3" class="input w-full px-4 py-2 rounded-xl text-sm mt-1"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-zinc-400">Industry</label>
+              <input id="edit-industry" class="input w-full px-4 py-2 rounded-xl text-sm mt-1">
+            </div>
+            <div>
+              <label class="text-xs text-zinc-400">Location</label>
+              <input id="edit-location" class="input w-full px-4 py-2 rounded-xl text-sm mt-1">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-zinc-400">Lead Count</label>
+              <input type="number" id="edit-lead-count" class="input w-full px-4 py-2 rounded-xl text-sm mt-1">
+            </div>
+            <div>
+              <label class="text-xs text-zinc-400">Price (₹)</label>
+              <input type="number" id="edit-price" class="input w-full px-4 py-2 rounded-xl text-sm mt-1">
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-sm cursor-pointer">
+            <input type="checkbox" id="edit-featured" class="accent-emerald-500">
+            <span>Featured on homepage</span>
+          </label>
+        </div>
+
+        <div class="mt-6 flex gap-3">
+          <button type="button" id="edit-cancel" class="flex-1 py-2.5 rounded-xl border border-zinc-700 text-sm">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-500 font-semibold text-sm text-zinc-950">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/futuristic.js"></script>
+  <script src="js/admin.js"></script>
+<script>
+// ============================================
+// EARLY DEFENSIVE AUTH (works even if app.js is slow)
+// ============================================
+(function() {
+  const USER_KEY = 'seg_current_user';
+
+  if (!window.getCurrentUser) {
+    window.getCurrentUser = function() {
+      try {
+        const raw = localStorage.getItem(USER_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    };
+  }
+
+  if (!window.isAdmin) {
+    window.isAdmin = function() {
+      const u = window.getCurrentUser();
+      return !!(u && u.email && u.email.trim().toLowerCase() === 'apkadostshubham@gmail.com');
+    };
+  }
+
+  if (!window.loginUser) {
+    window.loginUser = function(email, password) {
+      if (!email || !email.includes('@')) {
+        return { success: false, message: 'Please enter a valid email address.' };
+      }
+      const clean = email.toLowerCase().trim();
+      const user = { email: clean, name: clean.split('@')[0], joined: new Date().toISOString() };
+      try {
+        localStorage.setItem(USER_KEY, JSON.stringify(user));
+        return { success: true, user: user };
+      } catch (e) {
+        return { success: false, message: 'Storage error. Try a hard refresh or incognito.' };
+      }
+    };
+  }
+
+  if (!window.logoutUser) {
+    window.logoutUser = function() {
+      try { localStorage.removeItem(USER_KEY); } catch (e) {}
+    };
+  }
+
+  if (!window.forceLogout) {
+    window.forceLogout = function() {
+      try {
+        localStorage.removeItem(USER_KEY);
+        localStorage.removeItem('seg_user_purchases');
+      } catch (e) {}
+      location.reload();
+    };
+  }
+})();
+
+// Global simple logout that always works (fallback)
+window.forceLogout = window.forceLogout || function() {
+  try {
+    localStorage.removeItem('seg_current_user');
+    localStorage.removeItem('seg_user_purchases');
+  } catch(e) {}
+  location.reload();
+};
+
+// Hide advanced admin sections by default (only show for the special admin email)
+// Run immediately — this script is at the bottom of the page so the DOM elements already exist.
+(function initHidingAndStaticLogin() {
+  const advancedSelectors = '#admin-only-sections, #admin-only-tools, #full-admin-tools, #legacy-admin-content, .admin-stats-grid, #admin-tools-wrapper, [id*="admin-"], [id*="design"], [id*="inventory"], [id*="publish"], [id*="stats"]';
+  document.querySelectorAll(advancedSelectors).forEach(el => {
+    if (el) el.style.display = 'none';
+  });
+
+  // === RELIABLE WIRING FOR THE STATIC FALLBACK LOGIN FORM ===
+  // Wire it right now (no DOMContentLoaded dependency) so the initial visible form actually works.
+  const staticForm = document.getElementById('static-login-form');
+  if (staticForm) {
+    staticForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const emailEl = document.getElementById('static-email');
+      const passEl = document.getElementById('static-password');
+      const errBox = document.getElementById('static-login-error');
+
+      if (errBox) errBox.classList.add('hidden');
+
+      const email = emailEl ? emailEl.value.trim() : '';
+      const pass = passEl ? passEl.value : '';
+
+      if (!window.loginUser) {
+        if (errBox) {
+          errBox.textContent = 'Login system not ready. Hard refresh (Ctrl+Shift+R).';
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const result = window.loginUser(email, pass);
+      console.log('[login] static handler result:', result);
+
+      if (result.success) {
+        // Verify the write actually stuck (important for file:// + OneDrive quirks)
+        const verified = window.getCurrentUser ? window.getCurrentUser() : null;
+        console.log('[login] post-write verify (static):', verified);
+
+        if (verified && verified.email) {
+          // Switch UI in place immediately so user sees login "worked"
+          if (typeof renderAccountUI === 'function') {
+            try { renderAccountUI(); } catch(e){}
+          }
+          // Full reload shortly after for complete re-init of nav/other scripts
+          setTimeout(() => location.reload(), 160);
+        } else {
+          if (errBox) {
+            errBox.textContent = 'Login seemed to succeed but storage did not persist (try hard refresh or different browser/folder).';
+            errBox.classList.remove('hidden');
+          }
+        }
+      } else {
+        if (errBox) {
+          errBox.textContent = result.message || 'Login failed. Please try again.';
+          errBox.classList.remove('hidden');
+        }
+      }
+    });
+  }
+})();
+
+// Enforce hiding of admin content for non-admin users (run periodically in case of leaks)
+function enforceUserDashboardOnly() {
+  const user = window.getCurrentUser ? window.getCurrentUser() : null;
+  const isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === 'apkadostshubham@gmail.com');
+
+  if (!isAdmin) {
+    const advancedSelectors = '#admin-only-sections, #admin-only-tools, #full-admin-tools, #legacy-admin-content, .admin-stats-grid, #admin-tools-wrapper, [id*="admin-"], [id*="design"], [id*="inventory"], [id*="publish"], [id*="stats"]';
+    document.querySelectorAll(advancedSelectors).forEach(el => {
+      if (el) el.style.display = 'none';
+    });
+  }
+}
+
+// Run the enforcer after render and on interval
+setTimeout(enforceUserDashboardOnly, 100);
+setInterval(enforceUserDashboardOnly, 2000);  // safety net against any dynamic leaks
+
+
+// ============================================
+// NEW USER-BASED ACCOUNT SYSTEM FOR admin.html
+// ============================================
+
+function renderAccountUI() {
+  const container = document.getElementById('account-container');
+  if (!container) return;
+
+  const user = window.getCurrentUser ? window.getCurrentUser() : null;
+  const isAdminUser = window.isAdmin ? window.isAdmin() : false;
+
+  console.log('[auth] renderAccountUI running. hasUser=', !!user, 'isAdmin=', isAdminUser, 'email=', user ? user.email : null);
+
+  // Always hide admin-only sections first
+  const adminOnly = document.getElementById('admin-only-sections');
+  if (adminOnly) adminOnly.style.display = 'none';
+
+  // If no user → render a CLEAN working login form + attach handler immediately
+  if (!user) {
+    container.innerHTML = `
+      <div class="max-w-md mx-auto mt-10">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+          <div class="text-center mb-6">
+            <div class="mx-auto w-12 h-12 rounded-2xl bg-emerald-500 flex items-center justify-center mb-4">
+              <span class="font-bold text-xl text-zinc-950">S</span>
+            </div>
+            <h1 class="text-2xl font-semibold">Login to Segregative</h1>
+            <p class="text-zinc-400 mt-1">Enter any email to continue (demo mode).</p>
+          </div>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1.5">Email Address</label>
+              <input type="email" id="login-email" required class="input w-full px-4 py-3 rounded-2xl" placeholder="you@example.com" value="demo@client.com">
+            </div>
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1.5">Password (any works for demo)</label>
+              <input type="password" id="login-password" required class="input w-full px-4 py-3 rounded-2xl" value="demo123">
+            </div>
+            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold py-3 rounded-2xl transition">
+              Login
+            </button>
+          </form>
+
+          <div id="login-error-msg" class="hidden mt-3 p-2 bg-red-900/30 border border-red-500 text-red-300 text-sm rounded-xl"></div>
+        </div>
+      </div>
+    `;
+
+    // Attach submit handler right after we put the form in the DOM
+    const form = container.querySelector('#login-form');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const emailEl = document.getElementById('login-email');
+        const passEl = document.getElementById('login-password');
+        const errBox = document.getElementById('login-error-msg');
+
+        if (errBox) errBox.classList.add('hidden');
+
+        const email = emailEl ? emailEl.value.trim() : '';
+        const pass = passEl ? passEl.value : '';
+
+        if (!window.loginUser) {
+          if (errBox) {
+            errBox.textContent = 'Login system not ready. Please hard refresh the page (Ctrl+Shift+R).';
+            errBox.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const result = window.loginUser(email, pass);
+        console.log('[login] dynamic form result:', result);
+
+        if (result.success) {
+          // Verify write stuck
+          const verified = window.getCurrentUser ? window.getCurrentUser() : null;
+          console.log('[login] post-write verify (dynamic):', verified);
+
+          if (verified && verified.email) {
+            // Immediately switch to the logged-in UI (dashboard or admin) without waiting
+            if (typeof renderAccountUI === 'function') {
+              try { renderAccountUI(); } catch(e){}
+            }
+            // Delayed full reload so other page initializers (nav, design, etc.) pick up the login
+            setTimeout(() => location.reload(), 160);
+          } else {
+            if (errBox) {
+              errBox.textContent = 'Login wrote but could not be read back (OneDrive/file:// storage issue?). Hard refresh or move the folder.';
+              errBox.classList.remove('hidden');
+            }
+          }
+        } else {
+          if (errBox) {
+            errBox.textContent = result.message || 'Login failed. Please try again.';
+            errBox.classList.remove('hidden');
+          }
+        }
+      });
+    }
+
+    return; // done for logged-out case
+  }
+
+  // =========================================
+  // LOGGED IN STATE
+  // =========================================
+  container.innerHTML = '';
+
+  const displayName = user.name || user.email.split('@')[0];
+
+  if (isAdminUser) {
+    // Admin gets the full previous rich admin experience
+    container.innerHTML = `
+      <div class="mb-8">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-zinc-950 font-bold text-lg">A</div>
+              <div>
+                <div class="font-semibold text-xl">Admin</div>
+                <div class="text-sm text-emerald-400">${user.email}</div>
+              </div>
+            </div>
+          </div>
+          <button onclick="(window.logoutUser || window.forceLogout)(); location.reload();" 
+                  class="px-5 py-2 rounded-xl border border-zinc-700 hover:bg-zinc-800 text-sm transition">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <div class="uppercase text-emerald-400 text-xs tracking-[1px]">ADMIN MODE - FULL ACCESS</div>
+        <h1 class="text-3xl font-semibold tracking-tight">Admin Dashboard</h1>
+      </div>
+    `;
+
+    // Force show the admin-only wrapper (Publish, Inventory, Design Studio, Sales, etc.)
+    const adminSections = document.getElementById('admin-only-sections');
+    if (adminSections) {
+      adminSections.style.display = 'block';
+      adminSections.style.visibility = 'visible';
+    }
+
+    // Re-initialize all the rich admin features (in-place after login too)
+    setTimeout(() => {
+      if (typeof renderDashboard === 'function') renderDashboard();
+      if (typeof updateInventoryTable === 'function') updateInventoryTable();
+      if (typeof initDesignEditor === 'function') initDesignEditor();
+      if (typeof initSalesAnalytics === 'function') initSalesAnalytics();
+    }, 130);
+
+  } else {
+    // Normal logged-in user: clean dashboard + settings only. Zero admin tools.
+    const purchases = window.getUserPurchases ? window.getUserPurchases() : [];
+    const totalSpent = purchases.reduce((sum, p) => sum + (p.price || 0), 0);
+
+    container.innerHTML = `
+      <div class="mb-8">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-zinc-950 font-bold text-lg">
+                ${displayName[0].toUpperCase()}
+              </div>
+              <div>
+                <div class="font-semibold text-xl">${displayName}</div>
+                <div class="text-sm text-zinc-400">${user.email}</div>
+              </div>
+            </div>
+          </div>
+          <button onclick="(window.logoutUser || window.forceLogout)(); location.reload();" 
+                  class="px-5 py-2 rounded-xl border border-zinc-700 hover:bg-zinc-800 text-sm transition">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-zinc-900 border border-zinc-800 rounded-3xl p-7">
+          <h2 class="text-2xl font-semibold mb-1">Your Dashboard</h2>
+          <p class="text-zinc-400 mb-6">Welcome back! Here's your activity.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+              <div class="text-xs text-zinc-400">Total Purchases</div>
+              <div class="text-3xl font-semibold mt-1">${purchases.length}</div>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+              <div class="text-xs text-zinc-400">Total Spent</div>
+              <div class="text-3xl font-semibold mt-1">₹${totalSpent.toLocaleString()}</div>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+              <div class="text-xs text-zinc-400">Leads Acquired</div>
+              <div class="text-3xl font-semibold mt-1">${purchases.reduce((sum, p) => sum + (p.leadCount || 0), 0).toLocaleString()}</div>
+            </div>
+          </div>
+
+          <h3 class="font-semibold mb-3">Recent Purchases</h3>
+          ${purchases.length === 0 ? `
+            <div class="text-zinc-400 text-sm py-8 text-center border border-dashed border-zinc-800 rounded-2xl">
+              No purchases yet. Start exploring the <a href="marketplace.html" class="text-emerald-400">Marketplace</a>.
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${purchases.slice(0, 5).map(p => `
+                <div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 rounded-2xl px-5 py-4">
+                  <div>
+                    <div class="font-medium">${p.title}</div>
+                    <div class="text-xs text-zinc-400">${new Date(p.purchasedAt).toLocaleDateString()} • ${p.leadCount?.toLocaleString()} leads</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-semibold">₹${p.price}</div>
+                    <button onclick="window.location.reload()" class="text-xs text-emerald-400 hover:underline mt-0.5">Re-download</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-7">
+          <h3 class="font-semibold mb-4">Quick Actions</h3>
+          <div class="space-y-3">
+            <a href="marketplace.html" class="block px-5 py-3 bg-zinc-950 border border-zinc-800 rounded-2xl hover:border-emerald-500 transition">Browse Marketplace</a>
+            <a href="index.html" class="block px-5 py-3 bg-zinc-950 border border-zinc-800 rounded-2xl hover:border-emerald-500 transition">Back to Home</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 bg-zinc-900 border border-zinc-800 rounded-3xl p-7 mt-2">
+          <h2 class="text-2xl font-semibold mb-6">User Settings</h2>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1.5">Display Name</label>
+              <input type="text" id="settings-name" value="${displayName}" class="input w-full px-4 py-3 rounded-2xl mb-4">
+              <label class="text-xs text-zinc-400 block mb-1.5">Email</label>
+              <input type="email" value="${user.email}" disabled class="input w-full px-4 py-3 rounded-2xl bg-zinc-800 cursor-not-allowed mb-6">
+              <button onclick="saveUserSettings()" class="px-6 py-2.5 bg-white text-zinc-950 font-semibold rounded-2xl hover:bg-zinc-100 transition">Save Changes</button>
+            </div>
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1.5">Change Password (Demo)</label>
+              <input type="password" placeholder="New password" class="input w-full px-4 py-3 rounded-2xl mb-3">
+              <input type="password" placeholder="Confirm new password" class="input w-full px-4 py-3 rounded-2xl mb-4">
+              <button onclick="alert('Password updated (demo only)')" class="px-6 py-2.5 border border-zinc-700 rounded-2xl hover:bg-zinc-800 transition w-full">Update Password</button>
+              <div class="mt-8 text-xs text-zinc-400">Your data is stored locally in this browser for demo purposes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+      const emailEl = document.getElementById('login-email');
+      const passEl = document.getElementById('login-password');
+      const email = emailEl ? emailEl.value.trim() : '';
+      const pass = passEl ? passEl.value : '';
+
+      // Clear previous errors
+      let errEl = container.querySelector('#login-error-msg');
+      if (errEl) errEl.remove();
+
+      const result = window.loginUser(email, pass);
+      if (result.success) {
+        // Success - reload to re-render the correct UI (user or admin)
+        location.reload();
+      } else {
+        // Show error inside the form
+        errEl = document.createElement('div');
+        errEl.id = 'login-error-msg';
+        errEl.className = 'mt-3 p-2 bg-red-900/30 border border-red-500 text-red-300 text-sm rounded-xl';
+        errEl.textContent = result.message || 'Login failed. Please try again.';
+        form.appendChild(errEl);
+
+        // Shake the email input for feedback
+        if (emailEl) {
+          emailEl.classList.add('!border-red-500');
+          setTimeout(() => emailEl.classList.remove('!border-red-500'), 1200);
+        }
+      }
+    });
+
+  } else {
+    // === LOGGED IN STATE ===
+    const displayName = user.name || user.email.split('@')[0];
+
+    let html = `
+      <div class="mb-8">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-zinc-950 font-bold text-lg">
+                ${displayName[0].toUpperCase()}
+              </div>
+              <div>
+                <div class="font-semibold text-xl">${displayName}</div>
+                <div class="text-sm text-zinc-400">${user.email}</div>
+              </div>
+              ${isAdminUser ? '<span class="ml-3 px-3 py-0.5 text-xs rounded-full bg-emerald-500 text-zinc-950 font-medium">ADMIN</span>' : ''}
+            </div>
+          </div>
+          <button onclick="(window.logoutUser || window.forceLogout)(); location.reload();" 
+                  class="px-5 py-2 rounded-xl border border-zinc-700 hover:bg-zinc-800 text-sm transition">
+            Logout
+          </button>
+        </div>
+      </div>
+    `;
+
+    if (isAdminUser) {
+      // FULL PREVIOUS ADMIN ACCESS RECOVERED + NEW SALES ANALYTICS
+      html += `
+        <!-- Admin Top Navigation - Easy way to go back to public pages from anywhere in admin -->
+        <div class="mb-4 bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+          <span class="text-emerald-400 font-semibold mr-1">Admin Panel</span>
+          <a href="index.html" class="hover:text-white transition">Home</a>
+          <a href="marketplace.html" class="hover:text-white transition">Marketplace</a>
+          <a href="blog.html" class="hover:text-white transition">Blog</a>
+          <a href="about.html" class="hover:text-white transition">About</a>
+          <a href="contact.html" class="hover:text-white transition">Contact</a>
+          <a href="legal.html" class="hover:text-white transition">Legal</a>
+          <span class="ml-auto text-xs text-zinc-400">Logged in as <span class="text-emerald-400">${user.email}</span></span>
+          <button onclick="(window.logoutUser || window.forceLogout)(); location.reload()" class="ml-2 px-3 py-1 text-xs border border-zinc-700 rounded hover:bg-zinc-800">Logout</button>
+        </div>
+
+        <div class="mb-6">
+          <div class="uppercase text-emerald-400 text-xs tracking-[1px]">ADMIN MODE - FULL ACCESS</div>
+          <h1 class="text-3xl font-semibold tracking-tight">Admin Dashboard</h1>
+          <p class="text-sm text-zinc-400">All previous advanced tools + complete sales tracking.</p>
+        </div>
+
+        <!-- Prominent Apply Button - Always visible at top for Design Studio -->
+        <div class="mb-6 p-4 bg-zinc-900 border border-emerald-500/50 rounded-2xl">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <div class="font-semibold text-emerald-400">Design Changes Ready?</div>
+              <div class="text-sm text-zinc-400">Click the button to push edits (tagline, colors, sections, logo, etc.) live.</div>
+            </div>
+            <div class="flex gap-3">
+              <button onclick="applyDesignChangesFromTop()" 
+                      class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold rounded-2xl transition flex items-center gap-2">
+                ✓ Apply to Live Site
+              </button>
+              <button onclick="resetDesignFromTop()" 
+                      class="px-5 py-2.5 border border-zinc-700 rounded-2xl hover:bg-zinc-800 transition text-sm">
+                Reset All
+              </button>
+            </div>
+          </div>
+          <div class="text-[10px] text-zinc-400">
+            <strong>Important:</strong> After clicking Apply, open the <strong>homepage in a new tab</strong> (or hard refresh with Ctrl+Shift+R) to see your changes. The admin page also tries to preview, but other pages need reload/new tab.
+          </div>
+        </div>
+
+        <!-- Sales Analytics -->
+        <div class="mb-8">
+          <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+            📊 Sales & Transactions 
+            <span class="text-xs px-2 py-0.5 bg-emerald-500 text-zinc-950 rounded-full font-medium">Live</span>
+          </h2>
+
+          <div id="sales-summary" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6"></div>
+
+          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-3">
+              <h3 class="font-semibold">Transaction History</h3>
+              <div class="flex gap-2">
+                <input type="text" id="sales-search" placeholder="Search email or file..." 
+                       class="input px-3 py-1.5 text-sm rounded-xl w-52" onkeyup="if(event.key==='Enter') filterSalesTable()">
+                <button onclick="filterSalesTable()" 
+                        class="px-4 py-1.5 text-sm bg-zinc-800 border border-zinc-700 rounded-xl hover:bg-zinc-700">Search</button>
+                <button onclick="exportSalesCSV()" 
+                        class="px-4 py-1.5 text-sm border border-emerald-700 text-emerald-400 rounded-xl hover:bg-emerald-900/30">Export CSV</button>
+                <button onclick="seedDemoSales()" 
+                        class="px-4 py-1.5 text-sm border border-zinc-700 rounded-xl hover:bg-zinc-700">Seed Demo Data</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto max-h-[420px]">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="text-left text-xs text-zinc-400 border-b border-zinc-700 sticky top-0 bg-zinc-900">
+                    <th class="py-2 pr-4">TXN ID</th>
+                    <th class="py-2 pr-4">Buyer</th>
+                    <th class="py-2 pr-4">File Sold</th>
+                    <th class="py-2 pr-4">Amount</th>
+                    <th class="py-2 pr-4">Date & Time</th>
+                    <th class="py-2 pr-4">Source</th>
+                    <th class="py-2 pr-4">Location</th>
+                    <th class="py-2">Device</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-table-body" class="divide-y divide-zinc-800">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Old Rich Admin Tools -->
+        <div id="admin-tools-wrapper">
+          <!-- Upload, Inventory, Design Studio etc. will appear here -->
+        </div>
+
+        <!-- Sales analytics is rendered above -->
+      `;
+    } else {
+      // REGULAR USER DASHBOARD + SETTINGS
+      const purchases = window.getUserPurchases ? window.getUserPurchases() : [];
+      const totalSpent = purchases.reduce((sum, p) => sum + (p.price || 0), 0);
+
+      html += `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- User Dashboard -->
+          <div class="lg:col-span-2 bg-zinc-900 border border-zinc-800 rounded-3xl p-7">
+            <h2 class="text-2xl font-semibold mb-1">Your Dashboard</h2>
+            <p class="text-zinc-400 mb-6">Welcome back! Here's your activity.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+                <div class="text-xs text-zinc-400">Total Purchases</div>
+                <div class="text-3xl font-semibold mt-1">${purchases.length}</div>
+              </div>
+              <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+                <div class="text-xs text-zinc-400">Total Spent</div>
+                <div class="text-3xl font-semibold mt-1">₹${totalSpent.toLocaleString()}</div>
+              </div>
+              <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+                <div class="text-xs text-zinc-400">Leads Acquired</div>
+                <div class="text-3xl font-semibold mt-1">${purchases.reduce((sum, p) => sum + (p.leadCount || 0), 0).toLocaleString()}</div>
+              </div>
+            </div>
+
+            <h3 class="font-semibold mb-3">Recent Purchases</h3>
+            ${purchases.length === 0 ? `
+              <div class="text-zinc-400 text-sm py-8 text-center border border-dashed border-zinc-800 rounded-2xl">
+                No purchases yet. Start exploring the <a href="marketplace.html" class="text-emerald-400">Marketplace</a>.
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${purchases.slice(0, 5).map(p => `
+                  <div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 rounded-2xl px-5 py-4">
+                    <div>
+                      <div class="font-medium">${p.title}</div>
+                      <div class="text-xs text-zinc-400">${new Date(p.purchasedAt).toLocaleDateString()} • ${p.leadCount?.toLocaleString()} leads</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="font-semibold">₹${p.price}</div>
+                      <button onclick="window.location.reload()" class="text-xs text-emerald-400 hover:underline mt-0.5">Re-download</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- Quick Links -->
+          <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-7">
+            <h3 class="font-semibold mb-4">Quick Actions</h3>
+            <div class="space-y-3">
+              <a href="marketplace.html" class="block px-5 py-3 bg-zinc-950 border border-zinc-800 rounded-2xl hover:border-emerald-500 transition">Browse Marketplace</a>
+              <a href="index.html" class="block px-5 py-3 bg-zinc-950 border border-zinc-800 rounded-2xl hover:border-emerald-500 transition">Back to Home</a>
+            </div>
+          </div>
+
+          <!-- User Settings -->
+          <div class="lg:col-span-3 bg-zinc-900 border border-zinc-800 rounded-3xl p-7 mt-2">
+            <h2 class="text-2xl font-semibold mb-6">User Settings</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1.5">Display Name</label>
+                <input type="text" id="settings-name" value="${displayName}" class="input w-full px-4 py-3 rounded-2xl mb-4">
+                
+                <label class="text-xs text-zinc-400 block mb-1.5">Email</label>
+                <input type="email" value="${user.email}" disabled class="input w-full px-4 py-3 rounded-2xl bg-zinc-800 cursor-not-allowed mb-6">
+                
+                <button onclick="saveUserSettings()" 
+                        class="px-6 py-2.5 bg-white text-zinc-950 font-semibold rounded-2xl hover:bg-zinc-100 transition">
+                  Save Changes
+                </button>
+              </div>
+
+              <div>
+                <label class="text-xs text-zinc-400 block mb-1.5">Change Password (Demo)</label>
+                <input type="password" placeholder="New password" class="input w-full px-4 py-3 rounded-2xl mb-3">
+                <input type="password" placeholder="Confirm new password" class="input w-full px-4 py-3 rounded-2xl mb-4">
+                
+                <button onclick="alert('Password updated (demo only)')" 
+                        class="px-6 py-2.5 border border-zinc-700 rounded-2xl hover:bg-zinc-800 transition w-full">
+                  Update Password
+                </button>
+
+                <div class="mt-8 text-xs text-zinc-400">
+                  Your data is stored locally in this browser for demo purposes.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = html;
+
+    if (isAdminUser) {
+      // Show full admin tools for admin
+      const adminSections = document.getElementById('admin-only-sections');
+      if (adminSections) {
+        adminSections.style.display = 'block';
+        adminSections.style.visibility = 'visible';
+      }
+
+      const legacy = document.getElementById('legacy-admin-content');
+      if (legacy) legacy.style.display = 'block';
+
+      // Pre-fill all design editor fields with CURRENT values from saved settings
+      // so when admin goes to tagline or any text editor, they see the live current value
+      setTimeout(() => {
+        const currentSettings = window.loadDesignSettings ? window.loadDesignSettings() : {};
+        const t = currentSettings.texts || {};
+        
+        const fieldsMap = {
+          'text-hero-1': t.hero1,
+          'text-hero-2': t.hero2,
+          'text-hero-3': t.hero3,
+          'text-featured': t.featured,
+          'text-how': t.how,
+          'text-step1-title': t.step1Title,
+          'text-step1-desc': t.step1Desc,
+          'text-step2-title': t.step2Title,
+          'text-step2-desc': t.step2Desc,
+          'text-step3-title': t.step3Title,
+          'text-step3-desc': t.step3Desc,
+          'text-about-headline': t.aboutHeadline,
+          'text-about-intro': t.aboutIntro,
+          'text-marketplace': t.marketplace,
+          'text-blog': t.blog,
+          'text-legal': t.legal
+        };
+
+        Object.keys(fieldsMap).forEach(id => {
+          const el = document.getElementById(id);
+          if (el && fieldsMap[id]) {
+            el.value = fieldsMap[id];
+          }
+        });
+
+        // Pre-fill colors too
+        if (currentSettings.colors) {
+          const c = currentSettings.colors;
+          if (c.primary) {
+            const el = document.getElementById('color-primary');
+            const txt = document.getElementById('color-primary-text');
+            if (el) el.value = c.primary;
+            if (txt) txt.value = c.primary;
+          }
+          if (c.accent) {
+            const el = document.getElementById('color-accent');
+            const txt = document.getElementById('color-accent-text');
+            if (el) el.value = c.accent;
+            if (txt) txt.value = c.accent;
+          }
+          if (c.bg) {
+            const el = document.getElementById('color-bg');
+            const txt = document.getElementById('color-bg-text');
+            if (el) el.value = c.bg;
+            if (txt) txt.value = c.bg;
+          }
+        }
+      }, 80);
+
+      // Force show the rich admin tools (publish, inventory, design studio, etc.)
+      setTimeout(() => {
+        const adminOnly = document.getElementById('admin-only-sections');
+        if (adminOnly) {
+          adminOnly.style.display = 'block';
+          adminOnly.style.visibility = 'visible';
+        }
+        // Re-init the tables and editor so they show current data
+        if (typeof renderDashboard === 'function') renderDashboard();
+        if (typeof updateInventoryTable === 'function') updateInventoryTable();
+        if (typeof initDesignEditor === 'function') initDesignEditor();
+        if (typeof initSalesAnalytics === 'function') initSalesAnalytics();
+      }, 150);
+    } else {
+      // For regular users: strictly hide all admin-only advanced sections
+      const adminSections = document.getElementById('admin-only-sections');
+      if (adminSections) adminSections.style.display = 'none';
+
+      // Hide any other potential admin remnants (stats, design studio, inventory, published lists, etc.)
+      document.querySelectorAll('#admin-only-sections, #full-admin-tools, #legacy-admin-content, .admin-stats-grid, #admin-tools-wrapper, [id*="admin"], [id*="design"]').forEach(el => {
+        if (el && el.id !== 'account-container' && el.id !== 'auth-area') {
+          el.style.display = 'none';
+        }
+      });
+    }
+  }
+}
+
+// ============================================
+// SALES ANALYTICS FUNCTIONS (Admin Only)
+// ============================================
+
+function renderSalesAnalytics() {
+  const summaryEl = document.getElementById('sales-summary');
+  const tableBody = document.getElementById('sales-table-body');
+  if (!summaryEl || !tableBody) return;
+
+  const sales = window.getAllSales ? window.getAllSales() : [];
+  const summary = window.getSalesSummary ? window.getSalesSummary() : { totalSales: 0, totalRevenue: 0, uniqueBuyers: 0, topFiles: [] };
+
+  // Summary Cards
+  summaryEl.innerHTML = `
+    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+      <div class="text-xs text-zinc-400">Total Files Sold</div>
+      <div class="text-3xl font-semibold text-emerald-400 mt-1">${summary.totalSales}</div>
+    </div>
+    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+      <div class="text-xs text-zinc-400">Total Revenue</div>
+      <div class="text-3xl font-semibold text-emerald-400 mt-1">₹${summary.totalRevenue.toLocaleString()}</div>
+    </div>
+    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+      <div class="text-xs text-zinc-400">Unique Buyers</div>
+      <div class="text-3xl font-semibold text-emerald-400 mt-1">${summary.uniqueBuyers}</div>
+    </div>
+    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
+      <div class="text-xs text-zinc-400">Top File</div>
+      <div class="text-sm font-medium mt-1 truncate">${summary.topFiles[0] ? summary.topFiles[0][0] : '—'}</div>
+      <div class="text-xs text-zinc-400">${summary.topFiles[0] ? summary.topFiles[0][1] + ' sales' : ''}</div>
+    </div>
+  `;
+
+  // Table
+  if (sales.length === 0) {
+    tableBody.innerHTML = `
+      <tr>
+        <td colspan="8" class="py-8 text-center text-zinc-400 text-sm">
+          No sales yet. Make some purchases from the Marketplace while logged in.
+          <br><button onclick="seedDemoSales()" class="mt-2 text-emerald-400 underline">Seed demo data</button>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tableBody.innerHTML = sales.map(sale => `
+    <tr class="hover:bg-zinc-800">
+      <td class="py-2.5 pr-4 font-mono text-xs text-zinc-400">${sale.id}</td>
+      <td class="py-2.5 pr-4">${sale.buyerEmail}</td>
+      <td class="py-2.5 pr-4 font-medium">${sale.productTitle}</td>
+      <td class="py-2.5 pr-4 text-emerald-400 font-semibold">₹${sale.price}</td>
+      <td class="py-2.5 pr-4 text-xs text-zinc-400">${new Date(sale.purchasedAt).toLocaleString()}</td>
+      <td class="py-2.5 pr-4 text-xs"><span class="px-2 py-0.5 bg-zinc-800 rounded">${sale.source}</span></td>
+      <td class="py-2.5 pr-4 text-xs">${sale.location}</td>
+      <td class="py-2.5 text-xs">${sale.device}</td>
+    </tr>
+  `).join('');
+}
+
+function filterSalesTable() {
+  const search = (document.getElementById('sales-search')?.value || '').toLowerCase();
+  const rows = document.querySelectorAll('#sales-table-body tr');
+
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(search) ? '' : 'none';
+  });
+}
+
+function exportSalesCSV() {
+  const sales = window.getAllSales ? window.getAllSales() : [];
+  if (sales.length === 0) {
+    alert('No sales data to export.');
+    return;
+  }
+
+  let csv = 'Transaction ID,Buyer Email,File Title,Price,Date,Source,Location,Device\n';
+  sales.forEach(s => {
+    csv += `${s.id},${s.buyerEmail},"${s.productTitle}",${s.price},${s.purchasedAt},${s.source},${s.location},${s.device}\n`;
+  });
+
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `segregative_sales_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Seed some demo sales for testing
+function seedDemoSales() {
+  const products = window.Segregative ? window.Segregative.loadProducts() : [];
+  if (products.length === 0) {
+    alert('No products found to seed sales.');
+    return;
+  }
+
+  const demoEmails = ['rahul@company.in', 'priya@startup.com', 'john@ukcorp.co.uk', 'sara@tech.sg'];
+  const sources = ['Marketplace', 'Home Featured', 'Direct Link'];
+
+  // Clear old demo data for clean seed
+  localStorage.removeItem('seg_sales_log');
+
+  products.slice(0, 6).forEach((prod, index) => {
+    const email = demoEmails[index % demoEmails.length];
+    if (window.logSale) {
+      // Temporarily override to avoid real prompt
+      window.logSale(prod, email, sources[index % sources.length]);
+    }
+  });
+
+  // Refresh the table
+  renderSalesAnalytics();
+  alert('Demo sales data seeded!');
+}
+
+// Call this when admin UI is rendered
+function initSalesAnalytics() {
+  const sales = window.getAllSales ? window.getAllSales() : [];
+
+  // Auto-seed demo data the first time admin opens sales (for better demo experience)
+  if (sales.length === 0) {
+    setTimeout(() => {
+      if (typeof seedDemoSales === 'function') {
+        seedDemoSales();
+      }
+    }, 300);
+  } else {
+    // Initial render
+    renderSalesAnalytics();
+  }
+
+  // Re-render when search input changes (live search)
+  const searchInput = document.getElementById('sales-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', filterSalesTable);
+  }
+}
+
+
+function saveUserSettings() {
+  const user = window.getCurrentUser();
+  if (!user) return;
+
+  const newName = document.getElementById('settings-name')?.value.trim();
+  if (newName) {
+    user.name = newName;
+    localStorage.setItem('seg_current_user', JSON.stringify(user));
+    alert('Profile updated!');
+    location.reload();
+  }
+}
+
+// Initialize the new account system (calls renderAccountUI which handles login form or dashboards)
+function initNewAccountSystem() {
+  console.log('[auth] initNewAccountSystem called');
+  try {
+    // Hide any old static dashboard remnants
+    const oldDashboard = document.getElementById('admin-dashboard');
+    if (oldDashboard) oldDashboard.style.display = 'none';
+
+    // Render the current auth state (login form OR user/admin dashboard)
+    renderAccountUI();
+
+    // Extra safety: if not admin, keep everything advanced hidden right after render
+    setTimeout(enforceUserDashboardOnly, 30);
+  } catch (e) {
+    console.error('initNewAccountSystem error:', e);
+    // If something explodes, make sure the static fallback login is still visible
+    const fallback = document.getElementById('fallback-login');
+    if (fallback) fallback.style.display = 'block';
+  }
+}
+
+// Kick off the account UI immediately (now that renderAccountUI is defined).
+// This will replace the static fallback form with the correct state:
+// - If a user is already in localStorage → show their dashboard (or full admin tools)
+// - If no user → show a clean, wired login form
+console.log('[auth] immediate renderAccountUI() call at script bottom');
+try {
+  renderAccountUI();
+} catch (e) {
+  console.warn('Immediate renderAccountUI failed, will retry:', e);
+}
+
+// Also schedule a slightly delayed call (helps if app.js or other scripts need a moment, and re-enforces hiding)
+setTimeout(() => {
+  try { initNewAccountSystem(); } catch (e) {}
+}, 70);
+
+// ========================================================
+// FINAL RECOVERY: Ensure full admin tools only for the admin email
+// ========================================================
+setTimeout(() => {
+  const user = window.getCurrentUser ? window.getCurrentUser() : null;
+  const isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === 'apkadostshubham@gmail.com');
+
+  if (isAdmin) {
+    const sectionsToShow = [
+      document.getElementById('admin-only-tools'),
+      document.getElementById('full-admin-tools'),
+      document.getElementById('legacy-admin-content'),
+      document.querySelector('#main-content'),
+      document.getElementById('admin-tools-wrapper')
+    ];
+
+    sectionsToShow.forEach(el => {
+      if (el) {
+        el.style.display = 'block';
+        el.classList.remove('hidden');
+      }
+    });
+
+    try {
+      if (typeof renderDashboard === 'function') renderDashboard();
+      if (typeof updateInventoryTable === 'function') updateInventoryTable();
+      if (typeof initDesignEditor === 'function') initDesignEditor();
+      if (typeof initSalesAnalytics === 'function') initSalesAnalytics();
+    } catch (err) {}
+
+    const forceShowIds = ['admin-only-tools', 'full-admin-tools', 'legacy-admin-content'];
+    forceShowIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.display = 'block';
+        el.classList.remove('hidden');
+      }
+    });
+  }
+}, 420);
+
+// =========================================
+// FINAL GUARD: Role-based visibility for advanced admin sections only
+// Normal users never see Publish / Inventory / Design Studio / Sales
+// =========================================
+setTimeout(() => {
+  const user = window.getCurrentUser ? window.getCurrentUser() : null;
+  const isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === 'apkadostshubham@gmail.com');
+
+  const adminOnlyWrapper = document.getElementById('admin-only-sections');
+
+  if (adminOnlyWrapper) {
+    if (isAdmin) {
+      adminOnlyWrapper.style.display = 'block';
+      adminOnlyWrapper.style.visibility = 'visible';
+
+      if (typeof renderDashboard === 'function') renderDashboard();
+      if (typeof updateInventoryTable === 'function') updateInventoryTable();
+      if (typeof initDesignEditor === 'function') initDesignEditor();
+      if (typeof initSalesAnalytics === 'function') initSalesAnalytics();
+    } else {
+      adminOnlyWrapper.style.display = 'none';
+    }
+  }
+}, 580);
+
+// Top-level helper functions for the prominent "Apply to Live Site" button
+// (this button is rendered at the top of the admin dashboard for admin users)
+window.applyDesignChangesFromTop = function() {
+  try {
+    if (typeof applyDesignChanges === 'function') {
+      applyDesignChanges();
+      return;
+    }
+
+    // Robust self-contained fallback - reads every input that exists in the form
+    const getVal = (id, def = '') => {
+      const el = document.getElementById(id);
+      return el ? el.value : def;
+    };
+    const getChecked = (id, def = true) => {
+      const el = document.getElementById(id);
+      return el ? el.checked : def;
+    };
+
+    const container = document.getElementById('design-drag-container');
+    const order = container ? JSON.parse(container.dataset.currentOrder || '[]') : [];
+
+    const settings = {
+      colors: {
+        primary: getVal('color-primary', '#10b981'),
+        accent: getVal('color-accent', '#a3e635'),
+        bg: getVal('color-bg', '#09090b')
+      },
+      texts: {
+        hero1: getVal('text-hero-1'),
+        hero2: getVal('text-hero-2'),
+        hero3: getVal('text-hero-3'),
+        featured: getVal('text-featured'),
+        how: getVal('text-how'),
+        step1Title: getVal('text-step1-title'),
+        step1Desc: getVal('text-step1-desc'),
+        step2Title: getVal('text-step2-title'),
+        step2Desc: getVal('text-step2-desc'),
+        step3Title: getVal('text-step3-title'),
+        step3Desc: getVal('text-step3-desc'),
+        aboutHeadline: getVal('text-about-headline'),
+        aboutIntro: getVal('text-about-intro'),
+        marketplace: getVal('text-marketplace'),
+        blog: getVal('text-blog'),
+        legal: getVal('text-legal')
+      },
+      visibility: {
+        hero: getChecked('vis-hero', true),
+        stats: getChecked('vis-stats', true),
+        featured: getChecked('vis-featured', true),
+        howItWorks: getChecked('vis-how', true)
+      },
+      featuredOrder: order,
+      logo: window._designLogo || null,
+      backgroundImage: window._designBg || null,
+      styles: {
+        font: getVal('style-font', 'Inter, system-ui, sans-serif'),
+        button: getVal('style-button', 'rounded-xl'),
+        buttonShadow: getVal('style-button-shadow', 'none')
+      }
+    };
+
+    localStorage.setItem('seg_design_settings_v1', JSON.stringify(settings));
+
+    if (window.applyDesignToDocument) {
+      window.applyDesignToDocument(settings);
+    }
+
+    // Immediate color preview on this page
+    if (settings.colors) {
+      const root = document.documentElement;
+      if (settings.colors.primary) root.style.setProperty('--primary', settings.colors.primary);
+      if (settings.colors.accent) root.style.setProperty('--accent-secondary', settings.colors.accent);
+      if (settings.colors.bg) {
+        root.style.setProperty('--bg-dark', settings.colors.bg);
+        document.body.style.backgroundColor = settings.colors.bg;
+      }
+    }
+
+    if (window.Segregative && window.Segregative.showToast) {
+      window.Segregative.showToast('Design applied to live site! Open the homepage in a new tab or hard refresh (Ctrl+Shift+R) to see full changes.');
+    } else {
+      alert('Design applied! Open the homepage in a new tab or hard refresh to see your changes.');
+    }
+  } catch (e) {
+    console.error('Apply from top failed:', e);
+    alert('Something went wrong. The changes are saved in your browser — try hard refreshing the homepage (Ctrl + Shift + R).');
+  }
+};
+      // Direct fallback
+      const container = document.getElementById('design-drag-container');
+      const order = container ? JSON.parse(container.dataset.currentOrder || '[]') : [];
+
+      const settings = {
+        colors: {
+          primary: (document.getElementById('color-primary') || {}).value || '#10b981',
+          accent: (document.getElementById('color-accent') || {}).value || '#a3e635',
+          bg: (document.getElementById('color-bg') || {}).value || '#09090b'
+        },
+        texts: {
+          hero1: (document.getElementById('text-hero-1') || {}).value || '',
+          hero2: (document.getElementById('text-hero-2') || {}).value || '',
+          hero3: (document.getElementById('text-hero-3') || {}).value || '',
+          featured: (document.getElementById('text-featured') || {}).value || '',
+          how: (document.getElementById('text-how') || {}).value || ''
+        },
+        visibility: {
+          hero: (document.getElementById('vis-hero') || {checked:true}).checked,
+          stats: (document.getElementById('vis-stats') || {checked:true}).checked,
+          featured: (document.getElementById('vis-featured') || {checked:true}).checked,
+          howItWorks: (document.getElementById('vis-how') || {checked:true}).checked
+        },
+        featuredOrder: order
+      };
+
+      localStorage.setItem('seg_design_settings_v1', JSON.stringify(settings));
+
+      if (window.applyDesignToDocument) {
+        window.applyDesignToDocument(settings);
+      }
+
+      if (window.Segregative && window.Segregative.showToast) {
+        window.Segregative.showToast('Design applied to live site!');
+      } else {
+        alert('Design applied! Please open the homepage in a new tab to see the changes.');
+      }
+    }
+  } catch (e) {
+    console.error(e);
+    alert('Changes applied. Refresh the homepage to see updates.');
+  }
+};
+
+window.resetDesignFromTop = function() {
+  if (confirm('Reset all design customizations to default?')) {
+    localStorage.removeItem('seg_design_settings_v1');
+    location.reload();
+  }
+};
+</script>
+
+</body>
+</html>

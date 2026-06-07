@@ -1,0 +1,640 @@
+/* Segregative - Custom Styles (Tailwind + extras) */
+
+:root {
+  --accent: #10b981;
+  --primary: #10b981;
+  --accent-secondary: #a3e635;
+  --bg-dark: #09090b;
+  --bg-card: #18181b;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+}
+
+/* Glass / premium card style */
+.glass {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+}
+
+.product-card {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+              border-color 0.2s;
+  border: 1px solid #27272a;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  border-color: #3f3f46;
+}
+
+/* =========================================
+   RICH PREMIUM FUTURISTIC GRAPHICS
+   ========================================= */
+
+.holo-border {
+  position: relative;
+}
+.holo-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(16,185,129,0.35), transparent 35%, rgba(163,230,53,0.18) 65%, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.premium-card {
+  transition: transform .2s cubic-bezier(.23,1,.32,1), box-shadow .2s ease;
+  box-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.2),
+              0 0 0 1px rgba(63,63,70,0.6);
+}
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 32px -12px rgb(0 0 0 / 0.35),
+              0 0 0 1px rgba(16,185,129,0.15);
+}
+
+.rich-glow {
+  box-shadow: 0 0 0 1px rgba(16,185,129,.12),
+              0 0 45px -12px rgba(16,185,129,.22);
+}
+
+.data-stream {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(16,185,129,0.07) 30%,
+    rgba(163,230,53,0.11) 50%,
+    rgba(16,185,129,0.07) 70%,
+    transparent
+  );
+  background-size: 220% 100%;
+  animation: data-stream 3.8s linear infinite;
+}
+
+@keyframes data-stream {
+  0% { background-position: 180% 50%; }
+  100% { background-position: -80% 50%; }
+}
+
+.section-glow {
+  position: relative;
+}
+.section-glow::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: 10%;
+  width: 80%;
+  height: 70%;
+  background: radial-gradient(circle at 50% 30%, rgba(16,185,129,0.035), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Hero content above canvas */
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+.rich-stat {
+  position: relative;
+}
+.rich-stat::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 38%;
+  height: 1px;
+  background: linear-gradient(to right, #10b981, transparent);
+}
+
+/* Mini constellation on cards */
+.constellation-canvas {
+  filter: drop-shadow(0 0 1px rgba(16,185,129,0.3));
+  opacity: 0.85;
+  transition: opacity .2s ease;
+}
+.product-card:hover .constellation-canvas {
+  opacity: 1;
+}
+
+/* Richer scanline */
+.futuristic-scanline {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(16,185,129,0.07) 38%,
+    rgba(163,230,53,0.22) 50%,
+    rgba(16,185,129,0.07) 62%,
+    transparent
+  );
+  transform: translateX(-160%);
+  z-index: 2;
+}
+
+/* Hero subtle grid */
+.hero-grid {
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Filter chips */
+.filter-chip {
+  transition: all 0.1s ease;
+}
+
+.filter-chip.active {
+  background-color: #10b981;
+  color: #18181b;
+  border-color: #10b981;
+}
+
+/* Admin section */
+.admin-card {
+  transition: all 0.2s ease;
+}
+
+.table-row {
+  transition: background 0.1s ease;
+}
+
+.table-row:hover {
+  background-color: #18181b;
+}
+
+/* Modal animation helper */
+#purchase-modal {
+  animation: fadeInModal 0.12s ease forwards;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Nice number styling */
+.tabular-nums {
+  font-feature-settings: "tnum";
+}
+
+/* Toast container already handled in JS */
+
+/* Marketplace grid */
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .market-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Step cards on home */
+.step-card {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  border-color: #3f3f46;
+}
+
+/* Legal tabs */
+.legal-tab {
+  position: relative;
+  padding-bottom: 10px;
+  border-bottom: 2px solid transparent;
+}
+
+.legal-tab.active {
+  color: white;
+  border-bottom-color: #10b981;
+}
+
+/* Form inputs */
+.input {
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #e4e4e7;
+  transition: border-color .1s ease, box-shadow .1s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* Price tag - Rich Attractive Styling */
+.price-tag {
+  font-feature-settings: "tnum";
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.price-tag::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(to right, #10b981, #a3e635, transparent);
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.product-card:hover .price-tag::before {
+  opacity: 1;
+}
+
+/* Price container with attractive treatment */
+.price-container {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.price-container .price-currency {
+  font-size: 0.65em;
+  font-weight: 600;
+  color: #4ade80;
+  opacity: 0.9;
+  margin-right: 1px;
+}
+
+/* Attractive micro badge next to price */
+.price-badge {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.1);
+  color: #4ade80;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  white-space: nowrap;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.5px;
+}
+
+.product-card .price-tag {
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+              text-shadow 0.2s ease;
+}
+
+.product-card:hover .price-tag {
+  transform: scale(1.03);
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+}
+
+/* Animated price number when revealed */
+.price-tag .price-number {
+  display: inline-block;
+}
+
+/* =========================================
+   HERO TAGLINE - "We Segregate the Noise. You Get the Leads." 
+   All white, proper word spacing, clean & attractive
+   ========================================= */
+
+.hero-tagline {
+  line-height: 0.95;
+  position: relative;
+  z-index: 30;
+  display: block;
+  font-feature-settings: "tnum";
+  /* Strong shadow for visibility over dark canvas + particles */
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  /* Ensure good word gaps - maintain proper spacing between words */
+  word-spacing: 0.1em;
+  letter-spacing: 0.01em;
+}
+
+/* First sentence - clean white */
+.tagline-noise {
+  display: inline-block;
+  color: #ffffff;
+  font-weight: 600;
+  opacity: 0.95;
+  position: relative;
+  word-spacing: 0.06em;
+}
+
+/* Subtle elegant separator line under "Noise" */
+.tagline-noise::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0px;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255,255,255,0.25), transparent 80%);
+  opacity: 0.6;
+}
+
+/* Second sentence - pure white, premium weight, attractive glow */
+.tagline-leads {
+  display: inline-block;
+  color: #ffffff;
+  font-weight: 800;
+  word-spacing: 0.05em;
+  line-height: 1.05;
+
+  /* Clean white with nice premium glow (no color tint) */
+  text-shadow: 
+    0 0 6px rgba(255, 255, 255, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Elegant thin thematic connector line between the two sentences */
+.hero-tagline br + .tagline-leads {
+  position: relative;
+  padding-left: 8px;
+}
+
+.hero-tagline br + .tagline-leads::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 52%;
+  width: 8px;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255,255,255,0.2), rgba(255,255,255,0.6));
+  opacity: 0.7;
+  transform: translateY(-50%);
+}
+
+/* Subtle hover lift for polish */
+.hero-tagline:hover {
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   GLOBAL READABILITY IMPROVEMENTS (Site-wide spacing)
+   ============================================ */
+
+/* Base typography for better readability */
+body {
+  line-height: 1.7;
+  word-spacing: 0.025em;
+}
+
+/* Headings - more breathing room between words and lines */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  word-spacing: 0.04em;
+  margin-bottom: 0.6em;
+}
+
+p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+
+/* Product cards - make titles and descriptions more readable */
+.product-card .font-semibold.text-lg {
+  line-height: 1.25;
+  word-spacing: 0.025em;
+  margin-bottom: 0.5rem;
+}
+
+.product-card .text-sm.text-zinc-400 {
+  line-height: 1.55;
+  word-spacing: 0.015em;
+}
+
+/* Blog cards and content */
+.blog-card-title {
+  line-height: 1.3;
+  word-spacing: 0.03em;
+}
+
+.prose p,
+.prose li {
+  line-height: 1.75;
+  word-spacing: 0.025em;
+}
+
+/* Legal and long-form content */
+.legal-content h2,
+.legal-content p {
+  line-height: 1.75;
+  word-spacing: 0.02em;
+}
+
+/* Stats and small labels */
+.stat-number,
+.text-xs {
+  word-spacing: 0.01em;
+}
+
+/* Navigation and UI text */
+nav a,
+.filter-chip,
+.price-badge {
+  word-spacing: 0.015em;
+}
+
+/* Hero tagline - ensure generous spacing (already tuned) */
+.hero-tagline {
+  word-spacing: 0.08em;
+  line-height: 1.05;
+}
+
+/* Form inputs and buttons */
+.input,
+button {
+  letter-spacing: 0.01em;
+}
+
+/* Additional breathing room for lists and sections */
+ul, ol {
+  line-height: 1.75;
+}
+
+.step-card p,
+.step-card div {
+  line-height: 1.6;
+}
+
+/* ============================================
+   FUTURISTIC ENHANCEMENTS
+   ============================================ */
+
+/* Enhanced hero canvas container */
+.hero-canvas-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+
+/* Neon / data glow accents */
+.neon-text {
+  text-shadow: 
+    0 0 6px rgba(16, 185, 129, 0.5),
+    0 0 20px rgba(16, 185, 129, 0.25);
+}
+
+.data-glow {
+  box-shadow: 
+    0 0 0 1px rgba(16, 185, 129, 0.15),
+    0 0 25px -8px rgba(16, 185, 129, 0.25);
+}
+
+/* Product card futuristic hover */
+.product-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 40%;
+  height: 300%;
+  background: linear-gradient(
+    115deg,
+    transparent,
+    rgba(16, 185, 129, 0.06) 35%,
+    rgba(163, 230, 53, 0.09) 48%,
+    transparent 65%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.product-card:hover::before {
+  left: 180%;
+}
+
+/* Enhanced active filter chips with glow */
+.filter-chip.active {
+  background-color: #10b981;
+  color: #18181b;
+  border-color: #10b981;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4),
+              0 0 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Step cards - futuristic */
+.step-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.step-card::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(to right, #10b981, transparent);
+  transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.step-card:hover::after {
+  width: 100%;
+}
+
+/* Animated number / stat counters feel */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Futuristic button glow on primary CTAs */
+.btn-futuristic {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-futuristic::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: rgba(255,255,255,0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.btn-futuristic:hover::after {
+  width: 220px;
+  height: 220px;
+}
+
+/* Subtle live indicator */
+.live-dot {
+  animation: pulse-live 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Admin publish success flash */
+.publish-flash {
+  animation: publish-success 900ms ease;
+}
+
+@keyframes publish-success {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+  70% { box-shadow: 0 0 0 22px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Modal upgrade */
+#purchase-modal .modal-content {
+  animation: modal-pop 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes modal-pop {
+  from {
+    transform: scale(0.96) translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Canvas performance hint */
+canvas[data-futuristic] {
+  image-rendering: crisp-edges;
+}

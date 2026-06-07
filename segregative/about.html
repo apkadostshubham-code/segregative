@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us • Segregative</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    :root { font-family: 'Inter', system_ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+  <div class="tail-container max-w-screen-2xl mx-auto px-6 pt-8 pb-16">
+    <div class="max-w-3xl space-y-3">
+      <div class="uppercase tracking-[1.5px] text-xs text-emerald-400 font-medium">OUR STORY</div>
+      <h1 id="about-headline" class="text-5xl font-semibold tracking-tight">Clean data.<br>Zero noise.</h1>
+      <p id="about-intro" class="mt-2 text-xl text-zinc-400 leading-relaxed">Segregative was born out of frustration with bad lead lists. We manually verify and enrich every single record so you only pay for what actually works.</p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7">
+        <div class="about-card-title text-emerald-400 text-sm font-medium">VERIFICATION FIRST</div>
+        <div class="mt-3 text-2xl font-semibold about-card-head">3-layer validation</div>
+        <ul class="mt-4 space-y-2 text-sm text-zinc-400 about-card-list">
+          <li>• AI deduplication + enrichment</li>
+          <li>• Human spot-checks on 15% of records</li>
+          <li>• Bounce + invalid email removal</li>
+        </ul>
+      </div>
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7">
+        <div class="about-card-title text-emerald-400 text-sm font-medium">SOURCING</div>
+        <div class="mt-3 text-2xl font-semibold about-card-head">Only the best sources</div>
+        <p class="mt-4 text-sm text-zinc-400 about-card-text">We pull from public business registries, professional directories, verified company websites, and compliant data partnerships — never scraped spam lists.</p>
+      </div>
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7">
+        <div class="about-card-title text-emerald-400 text-sm font-medium">FRESHNESS</div>
+        <div class="mt-3 text-2xl font-semibold about-card-head">Monthly refreshes</div>
+        <p class="mt-4 text-sm text-zinc-400 about-card-text">Every list is re-verified monthly. You always get the most current contacts with updated job titles and company info.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 border border-zinc-800 rounded-2xl p-8 bg-zinc-900">
+      <div class="font-semibold text-xl mb-1">Why teams choose Segregative</div>
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-3 mt-4 text-sm">
+        <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">→</span> <span>98%+ deliverability on first send</span></div>
+        <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">→</span> <span>Precise ICP targeting (not just job titles)</span></div>
+        <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">→</span> <span>Transparent lead counts before purchase</span></div>
+        <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">→</span> <span>GDPR, CCPA &amp; DPDP compliant sourcing</span></div>
+        <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">→</span> <span>Instant delivery — no waiting for “processing”</span></div>
+        <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">→</span> <span>Real humans behind support (not bots)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/futuristic.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      window.Segregative.initCommonUI('about');
+
+      // Text animation on main heading
+      const aboutH = document.getElementById('about-headline');
+      if (aboutH && window.SegFuturistic) {
+        window.SegFuturistic.animateTextReveal(aboutH, { type: 'word', delay: 55, glow: true });
+      }
+
+      // Animate intro paragraph
+      const aboutIntro = document.getElementById('about-intro');
+      if (aboutIntro && window.SegFuturistic) {
+        setTimeout(() => {
+          window.SegFuturistic.animateTextReveal(aboutIntro, { type: 'char', delay: 11, glow: false });
+        }, 420);
+      }
+
+      // Animate the three trust cards content
+      if (window.SegFuturistic) {
+        // Card titles/labels
+        document.querySelectorAll('.about-card-title').forEach((el, i) => {
+          setTimeout(() => {
+            window.SegFuturistic.animateTextReveal(el, { type: 'char', delay: 18, glow: true });
+          }, 680 + i * 140);
+        });
+
+        // Card headings
+        document.querySelectorAll('.about-card-head').forEach((el, i) => {
+          setTimeout(() => {
+            window.SegFuturistic.animateTextReveal(el, { type: 'word', delay: 45, glow: true });
+          }, 820 + i * 140);
+        });
+
+        // Card body text
+        document.querySelectorAll('.about-card-text, .about-card-list').forEach((el, i) => {
+          setTimeout(() => {
+            el.style.transition = 'opacity 380ms ease';
+            el.style.opacity = '0.4';
+            requestAnimationFrame(() => el.style.opacity = '1');
+          }, 1100 + i * 120);
+        });
+
+        // Subtle futuristic nodes on the trust cards
+        document.querySelectorAll('.bg-zinc-900.border').forEach((card, i) => {
+          if (i % 2 === 0) window.SegFuturistic.createFloatingNodes(card, 2);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

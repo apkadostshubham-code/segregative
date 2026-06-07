@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segregative • We Segregate the Noise. You Get the Leads.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    
+    :root { font-family: 'Inter', system_ui, sans-serif; }
+    .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+
+    .tail-container { max-width: 1440px; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+  <!-- Nav injected by JS -->
+
+  <!-- HERO -->
+  <header class="relative pt-12 pb-20 border-b border-zinc-800 overflow-hidden">
+    <div class="hero-grid absolute inset-0"></div>
+    
+    <div class="tail-container max-w-screen-2xl mx-auto px-6 hero-content">
+      <div class="max-w-3xl">
+        <div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs tracking-[1px] font-medium text-emerald-400 mb-6">
+          PREMIUM VERIFIED LEAD LISTS
+        </div>
+
+        <h1 id="hero-headline" class="hero-tagline text-6xl md:text-7xl font-semibold tracking-normal leading-none font-display">
+          <span id="tagline-noise-part" class="tagline-noise">We Segregate<br>the Noise.</span><br>
+          <span id="tagline-leads-part" class="tagline-leads">You Get the Leads.</span>
+        </h1>
+
+        <p id="hero-sub" class="mt-6 max-w-lg text-xl text-zinc-400 leading-relaxed">
+          Curated, verified, and ready-to-use Excel lead lists. 
+          Stop wasting time on bad data.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="marketplace.html" 
+             class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 font-semibold text-zinc-950 text-base transition">
+            Browse Marketplace
+          </a>
+          <a href="#how-it-works" 
+             class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl border border-zinc-700 hover:bg-zinc-900 font-medium transition">
+            How it works
+          </a>
+        </div>
+
+        <div class="mt-8 flex items-center gap-6 text-sm">
+          <div class="flex -space-x-2">
+            <div class="w-7 h-7 rounded-full bg-zinc-700 ring-2 ring-zinc-950"></div>
+            <div class="w-7 h-7 rounded-full bg-zinc-600 ring-2 ring-zinc-950"></div>
+            <div class="w-7 h-7 rounded-full bg-zinc-500 ring-2 ring-zinc-950"></div>
+          </div>
+          <div class="text-zinc-400">Trusted by <span class="text-zinc-300 font-medium">340+</span> growth teams</div>
+        </div>
+
+        <div class="mt-1 text-[10px] text-emerald-400/70 tracking-[2px] font-medium">MOVE YOUR MOUSE TO SEGREGATE THE NOISE</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS BAR -->
+  <div class="border-b border-zinc-800 bg-zinc-950 section-glow">
+    <div class="tail-container max-w-screen-2xl mx-auto px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-y-4 text-center">
+      <div class="rich-stat">
+        <div id="stat-leads" class="text-2xl font-semibold text-white stat-number" data-target="58000">58k+</div>
+        <div class="text-xs text-zinc-400 tracking-wider">LEADS DELIVERED</div>
+      </div>
+      <div class="rich-stat">
+        <div id="stat-verify" class="text-2xl font-semibold text-white stat-number" data-target="97.8">97.8%</div>
+        <div class="text-xs text-zinc-400 tracking-wider">VERIFICATION RATE</div>
+      </div>
+      <div class="rich-stat">
+        <div id="stat-emails" class="text-2xl font-semibold text-white stat-number" data-target="4200000">4.2m</div>
+        <div class="text-xs text-zinc-400 tracking-wider">EMAILS ENRICHED</div>
+      </div>
+      <div class="rich-stat">
+        <div id="stat-revenue" class="text-2xl font-semibold text-white stat-number" data-target="18000000">₹1.8cr+</div>
+        <div class="text-xs text-zinc-400 tracking-wider">REVENUE GENERATED FOR CLIENTS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED FILES -->
+  <section class="tail-container max-w-screen-2xl mx-auto px-6 pt-14 pb-4">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <div class="uppercase text-emerald-400 text-xs tracking-[1.5px] font-medium">BEST SELLERS</div>
+        <h2 id="featured-heading" class="text-3xl font-semibold tracking-tight">Featured Lead Lists</h2>
+      </div>
+      <a href="marketplace.html" class="hidden sm:flex items-center gap-2 text-sm hover:text-emerald-400 transition">
+        View full marketplace 
+        <span>→</span>
+      </a>
+    </div>
+
+    <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="mt-4 text-center sm:hidden">
+      <a href="marketplace.html" class="text-sm text-emerald-400">View all lists →</a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="bg-zinc-900 border-y border-zinc-800 py-14 mt-10">
+    <div class="tail-container max-w-screen-2xl mx-auto px-6">
+      <div class="text-center mb-6 space-y-1">
+        <div class="uppercase text-emerald-400 text-xs tracking-[1.5px] font-medium">3 SIMPLE STEPS</div>
+        <h2 id="how-heading" class="text-3xl font-semibold tracking-tight">How It Works</h2>
+      </div>
+
+      <!-- Rich animated data flow visualizer -->
+      <div class="flex justify-center mb-7">
+        <div id="process-flow" class="w-full max-w-[920px] rich-glow"></div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <!-- Step 1 -->
+        <div class="step-card bg-zinc-950 border border-zinc-800 rounded-2xl p-7">
+          <div id="step-1" class="w-9 h-9 rounded-full bg-emerald-500 text-zinc-950 flex items-center justify-center font-bold mb-5">1</div>
+          <div class="font-semibold text-lg mb-2 step-title">Select Your List</div>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Browse our marketplace. Filter by industry, location, or tech stack. 
+            Every list shows exact lead count and price upfront.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card bg-zinc-950 border border-zinc-800 rounded-2xl p-7">
+          <div id="step-2" class="w-9 h-9 rounded-full bg-emerald-500 text-zinc-950 flex items-center justify-center font-bold mb-5">2</div>
+          <div class="font-semibold text-lg mb-2 step-title">Pay Securely</div>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Checkout instantly with Razorpay, Stripe, or UPI. 
+            All transactions are encrypted and PCI-DSS compliant.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card bg-zinc-950 border border-zinc-800 rounded-2xl p-7">
+          <div id="step-3" class="w-9 h-9 rounded-full bg-emerald-500 text-zinc-950 flex items-center justify-center font-bold mb-5">3</div>
+          <div class="font-semibold text-lg mb-2 step-title">Download Excel Instantly</div>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            As soon as payment succeeds, your file downloads automatically. 
+            Clean .csv / .xlsx format ready to import into any CRM.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-9 text-xs text-zinc-500">
+        No account required. Instant delivery. Full refund if data quality issues.
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST / FINAL CTA -->
+  <section class="tail-container max-w-screen-2xl mx-auto px-6 py-16">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl px-8 py-10 md:px-12 md:py-12 flex flex-col md:flex-row items-center gap-8">
+      <div class="flex-1">
+        <div class="font-semibold text-3xl tracking-tight">Need custom or bulk data?</div>
+        <p class="mt-2 text-zinc-400 max-w-md">We can build highly targeted lists for your exact ICP within 48 hours.</p>
+      </div>
+      <div>
+        <a href="contact.html" 
+           class="inline-flex px-8 py-3.5 rounded-2xl border border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-white font-medium transition">
+          Request Custom Dataset
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/app.js"></script>
+  <script src="js/futuristic.js"></script>
+  <script>
+    // Tailwind script config
+    function initTailwind() {
+      document.documentElement.style.setProperty('--accent', '#10b981');
+    }
+
+    // Render featured cards
+    function renderFeatured() {
+      const container = document.getElementById('featured-grid');
+      if (!container) return;
+
+      const featured = window.Segregative.getFeaturedProducts(4);
+      container.innerHTML = '';
+
+      featured.forEach(product => {
+        const card = (window.Segregative && window.Segregative.createProductCard) 
+          ? window.Segregative.createProductCard(product, true) 
+          : createProductCard(product, true);
+        container.appendChild(card);
+      });
+
+      // Add rich effects + mini constellation visualizations
+      setTimeout(() => {
+        container.querySelectorAll('.product-card').forEach((card, idx) => {
+          if (window.SegFuturistic) {
+            window.SegFuturistic.addScanLine(card);
+            window.SegFuturistic.addShimmer(card);
+            card.classList.add('rich-glow', 'premium-card');
+          }
+
+          // Rich mini lead constellation in the stats area
+          const statsArea = card.querySelector('.pt-4.border-t');
+          if (statsArea && window.SegFuturistic) {
+            statsArea.style.position = 'relative';
+            const mini = document.createElement('canvas');
+            mini.className = 'constellation-canvas absolute right-5 bottom-[62px]';
+            mini.width = 92;
+            mini.height = 36;
+            statsArea.appendChild(mini);
+
+            const leadCount = featured[idx] ? featured[idx].leadCount : 5000;
+            window.SegFuturistic.createMiniConstellation(mini, leadCount);
+          }
+        });
+      }, 110);
+    }
+
+    // Create a product card element (used on home + marketplace)
+    function createProductCard(product, isFeatured = false) {
+      const card = document.createElement('div');
+      card.className = `product-card bg-zinc-900 rounded-2xl p-5 flex flex-col border border-zinc-800`;
+
+      const priceFormatted = product.price.toLocaleString('en-IN');
+
+      card.innerHTML = `
+        <div class="flex-1">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold text-lg leading-snug pr-2">${product.title}</div>
+            </div>
+            ${product.featured ? `<div class="px-2.5 py-0.5 text-[10px] font-medium rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap self-start">BESTSELLER</div>` : ''}
+          </div>
+
+          <div class="mt-3 text-sm text-zinc-400 line-clamp-3 leading-relaxed">
+            ${product.description}
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <div class="text-xs px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300">${product.industry}</div>
+            <div class="text-xs px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300">${product.location}</div>
+            ${product.techStack ? `<div class="text-xs px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300">${product.techStack}</div>` : ''}
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-end justify-between">
+          <div>
+            <div class="text-xs text-zinc-400">LEADS</div>
+            <div class="font-semibold tabular-nums text-xl">${product.leadCount.toLocaleString()}</div>
+          </div>
+
+          <div class="text-right price-container">
+            <div>
+              <div class="text-[10px] text-zinc-400 tracking-wider">PRICE</div>
+              <div class="price-tag text-2xl text-white">₹<span class="price-number">${priceFormatted}</span></div>
+            </div>
+            <span class="price-badge">INSTANT</span>
+          </div>
+        </div>
+
+        <button class="buy-btn mt-5 w-full py-3 rounded-xl font-semibold bg-white text-zinc-900 hover:bg-zinc-100 active:bg-zinc-200 transition text-sm">
+          Buy &amp; Download
+        </button>
+      `;
+
+      // Attach buy handler
+      card.querySelector('.buy-btn').addEventListener('click', () => {
+        window.Segregative.openPurchaseModal(product);
+      });
+
+      // Rich text + price animations (same as global)
+      setTimeout(() => {
+        if (window.SegFuturistic) {
+          const titleEl = card.querySelector('.font-semibold.text-lg');
+          if (titleEl) {
+            window.SegFuturistic.animateTextReveal(titleEl, { type: 'word', delay: 32, glow: true });
+          }
+          const priceNum = card.querySelector('.price-number');
+          if (priceNum) {
+            const pval = parseInt(priceNum.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+            priceNum.textContent = '0';
+            window.SegFuturistic.animateCounter(priceNum, pval, { duration: 920 });
+          }
+        }
+      }, 100);
+
+      return card;
+    }
+
+    // Boot the page
+    function initHome() {
+      initTailwind();
+      window.Segregative.initCommonUI('home');
+
+      // === FUTURISTIC HERO CANVAS (noise → clean leads animation) ===
+      const hero = document.querySelector('header');
+      if (hero && window.SegFuturistic) {
+        const canvas = document.createElement('canvas');
+        canvas.setAttribute('data-futuristic', 'hero');
+        canvas.className = 'hero-canvas-container';
+        hero.style.position = 'relative';
+        hero.insertBefore(canvas, hero.firstChild);
+
+        // Launch the particle segregation system
+        window.SegFuturistic.startHeroCanvas(canvas);
+      }
+
+      // Render featured products
+      renderFeatured();
+
+      // Animate featured section heading
+      const featH = document.getElementById('featured-heading');
+      if (featH && window.SegFuturistic) {
+        setTimeout(() => {
+          window.SegFuturistic.animateTextReveal(featH, { type: 'word', delay: 55, glow: true });
+        }, 280);
+      }
+
+      // Add futuristic scanlines + shimmer to featured cards
+      setTimeout(() => {
+        const featuredGrid = document.getElementById('featured-grid');
+        if (featuredGrid) {
+          featuredGrid.querySelectorAll('.product-card').forEach(card => {
+            if (window.SegFuturistic) {
+              window.SegFuturistic.addScanLine(card);
+              window.SegFuturistic.addShimmer(card);
+            }
+          });
+        }
+      }, 90);
+
+      // Futuristic treatment on How it Works steps + rich process flow
+      const stepsSection = document.getElementById('how-it-works');
+      if (stepsSection && window.SegFuturistic) {
+        // Animate the section heading
+        const howH = document.getElementById('how-heading');
+        if (howH) {
+          window.SegFuturistic.animateTextReveal(howH, { type: 'word', delay: 65, glow: true });
+        }
+        const stepCards = stepsSection.querySelectorAll('.step-card');
+        stepCards.forEach((card, index) => {
+          window.SegFuturistic.addScanLine(card);
+          if (index === 1) window.SegFuturistic.createFloatingNodes(card, 4);
+        });
+
+        // Rich animated data flow visualizer
+        const flowContainer = document.getElementById('process-flow');
+        if (flowContainer) {
+          window.SegFuturistic.createProcessFlowCanvas(flowContainer);
+        }
+
+        // Animate step numbers + titles with text reveal
+        setTimeout(() => {
+          ['step-1', 'step-2', 'step-3'].forEach((id, idx) => {
+            const numEl = document.getElementById(id);
+            if (numEl && window.SegFuturistic) {
+              // Pop + slight glitch on the number
+              numEl.style.transition = 'transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s';
+              numEl.style.transform = 'scale(0.6)';
+              numEl.style.opacity = '0';
+
+              setTimeout(() => {
+                numEl.style.transform = 'scale(1)';
+                numEl.style.opacity = '1';
+                window.SegFuturistic.subtleGlitch(numEl, 380);
+              }, 120 + idx * 160);
+            }
+          });
+
+          // Step titles text reveal
+          document.querySelectorAll('.step-title').forEach((title, i) => {
+            setTimeout(() => {
+              if (window.SegFuturistic) {
+                window.SegFuturistic.animateTextReveal(title, { type: 'word', delay: 60, glow: true });
+              }
+            }, 380 + i * 180);
+          });
+        }, 420);
+      }
+
+      // === RICH TEXT ANIMATIONS ===
+      if (window.SegFuturistic) {
+        // Badge — subtle typewriter for futuristic feel
+        const badge = document.getElementById('hero-badge');
+        if (badge) {
+          const badgeText = badge.textContent.trim();
+          window.SegFuturistic.typewriterEffect(badge, badgeText, 52);
+        }
+
+        // Main headline — split attractive treatment
+        // "Noise" part reveals first (being segregated)
+        const noisePart = document.getElementById('tagline-noise-part');
+        if (noisePart && window.SegFuturistic) {
+          window.SegFuturistic.animateTextReveal(noisePart, {
+            type: 'word',
+            delay: 55,
+            glow: false   // more subtle for the "noise"
+          });
+        }
+
+        // "Leads" part — stronger, delayed, with premium glow (the payoff)
+        const leadsPart = document.getElementById('tagline-leads-part');
+        if (leadsPart && window.SegFuturistic) {
+          setTimeout(() => {
+            window.SegFuturistic.animateTextReveal(leadsPart, {
+              type: 'word',
+              delay: 42,
+              glow: true
+            });
+            // Extra subtle glitch emphasis on the final powerful line
+            setTimeout(() => {
+              if (window.SegFuturistic) window.SegFuturistic.subtleGlitch(leadsPart, 520);
+            }, 820);
+          }, 680);
+        }
+
+        // Subtext — lighter char reveal
+        const sub = document.getElementById('hero-sub');
+        if (sub) {
+          setTimeout(() => {
+            window.SegFuturistic.animateTextReveal(sub, {
+              type: 'char',
+              delay: 14,
+              glow: false
+            });
+          }, 620);
+        }
+
+        // Animated counters on stats bar (rich feel)
+        setTimeout(() => {
+          const counters = [
+            { id: 'stat-leads', suffix: '+' },
+            { id: 'stat-verify', suffix: '%' },
+            { id: 'stat-emails', prefix: '', suffix: '' },
+            { id: 'stat-revenue', prefix: '₹', suffix: 'cr+' }
+          ];
+
+          counters.forEach(item => {
+            const el = document.getElementById(item.id);
+            if (!el || !window.SegFuturistic) return;
+
+            const target = el.dataset.target;
+            if (item.id === 'stat-leads') {
+              window.SegFuturistic.animateCounter(el, target, { duration: 1450, suffix: '+' });
+            } else if (item.id === 'stat-verify') {
+              // Special handling for percentage
+              window.SegFuturistic.animateCounter(el, parseFloat(target) * 10, {
+                duration: 1250,
+                suffix: '%'
+              });
+              // Fix display for 97.8
+              setTimeout(() => {
+                if (el) el.textContent = '97.8%';
+              }, 1300);
+            } else if (item.id === 'stat-emails') {
+              window.SegFuturistic.animateCounter(el, target, { duration: 1550 });
+              setTimeout(() => { if (el) el.textContent = '4.2m'; }, 1600);
+            } else if (item.id === 'stat-revenue') {
+              window.SegFuturistic.animateCounter(el, target, { duration: 1400 });
+              setTimeout(() => { if (el) el.textContent = '₹1.8cr+'; }, 1450);
+            }
+          });
+        }, 850);
+      }
+
+      // Shimmer on primary CTA buttons
+      document.querySelectorAll('header a[href*="marketplace"]').forEach(el => {
+        if (window.SegFuturistic) window.SegFuturistic.addShimmer(el);
+      });
+
+      // Make sure global card creator is available if needed elsewhere
+      window.createProductCard = createProductCard;
+    }
+
+    window.addEventListener('DOMContentLoaded', initHome);
+  </script>
+</body>
+</html>
